@@ -824,47 +824,6 @@ select {
   font-size: clamp(28px, 2.4vw, 43px);
   line-height: 1.15;
 }
-[data-edition='Magazine'] {
-  --serif: Plex, Arial, sans-serif;
-  --red: #d52723;
-}
-[data-edition='Magazine'] .mast {
-  letter-spacing: -0.055em;
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: clamp(38px, 4vw, 62px);
-  padding: 0;
-}
-[data-edition='Magazine'] .feature {
-  background: var(--red);
-  color: white;
-  padding: 24px;
-  gap: 20px;
-  border: none;
-}
-[data-edition='Magazine'] .feature :is(p, time, .eyebrow, button:hover, a:hover) {
-  color: white;
-}
-[data-edition='Magazine'] .feature h1 {
-  font-size: clamp(30px, 3vw, 48px);
-  font-weight: 700;
-  letter-spacing: -0.043em;
-}
-[data-edition='Magazine'] .feature .eyebrow b {
-  background: white;
-}
-[data-edition='Magazine'] .art {
-  background: var(--paper);
-  padding: 6px;
-  transform: rotate(3deg);
-}
-[data-edition='Magazine'] .row {
-  padding-block: 26px;
-}
-[data-edition='Magazine'] h2 {
-  text-transform: uppercase;
-  font-size: 25px;
-}
 [data-edition='Terminal'] {
   --paper: #080b0d;
   --ink: #ffc050;
@@ -1169,12 +1128,8 @@ select {
     padding-inline: 4%;
   }
   [data-edition='Encarta'] .mast,
-  [data-edition='Terminal'] .mast,
-  [data-edition='Magazine'] .mast {
+  [data-edition='Terminal'] .mast {
     font-size: clamp(22px, 5.8vw, 40px);
-  }
-  [data-edition='Magazine'] .feature {
-    padding: 16px;
   }
 }
 @media (max-width: 550px) {
@@ -1256,9 +1211,6 @@ select {
   .source {
     font-size: 13px;
   }
-  [data-edition='Magazine'] .feature {
-    gap: 7px;
-  }
   .modalfoot .primary {
     font-size: 14px;
   }
@@ -1277,9 +1229,6 @@ select {
 
 [data-edition='Encarta'] aside h2 svg {
   color: #a8d1fb;
-}
-[data-edition='Magazine'] .feature .mark {
-  filter: brightness(0) invert(1);
 }
 
 .more-nav {

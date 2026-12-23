@@ -22,7 +22,6 @@ import {
   Boxes,
   X,
   ArrowUpRight,
-  GalleryVerticalEnd,
 } from 'lucide-react'
 import type { Article, Source } from '../worker/types'
 export const nav = [
@@ -36,7 +35,6 @@ export const nav = [
 export const editions = [
   ['Newspaper', Newspaper],
   ['Encarta', BookOpen],
-  ['Magazine', GalleryVerticalEnd],
   ['Terminal', Terminal],
 ] as const
 export function ago(d: string) {
@@ -139,7 +137,7 @@ export function Header({
   sources: Source[]
   onSearch: () => void
 }) {
-  const [edition, setEdition] = useState(localStorage.edition || 'Newspaper'),
+  const [edition, setEdition] = useState(() => editions.find(([name]) => name === localStorage.edition)?.[0] ?? 'Newspaper'),
     [dark, setDark] = useState(localStorage.dark === 'true')
   useEffect(() => {
     document.documentElement.dataset.edition = localStorage.edition = edition
@@ -354,7 +352,6 @@ export function Footer() {
       <a href="/api/articles">
         API <ArrowUpRight size={13} />
       </a>
-      <Link to="/mcp-info">MCP</Link>
     </footer>
   )
 }

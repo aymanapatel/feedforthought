@@ -74,7 +74,7 @@ try {
   await page.waitForSelector('.row')
   await page.locator('.mast').click()
   await page.waitForSelector('.feature')
-  for (const name of ['Encarta', 'Magazine', 'Terminal', 'Newspaper']) {
+  for (const name of ['Encarta', 'Terminal', 'Newspaper']) {
     await page.locator('summary').first().click()
     await page.getByRole('button', { name, exact: true }).click()
     await page.waitForSelector('html[data-edition="' + name + '"]', { state: 'attached' })

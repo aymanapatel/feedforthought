@@ -1,6 +1,6 @@
 # Feedforthought
 
-A TypeScript developer news reader on Cloudflare Workers, D1, static assets and two Cron Triggers. The reader and illustrations work without API keys. Optional summaries use OpenRouter’s free models. Choose Newspaper, Encarta, Magazine or Terminal from the masthead. Search with Cmd/Ctrl+K; the reading style, dark mode and saved articles are stored locally in the browser.
+A TypeScript developer news reader on Cloudflare Workers, D1, static assets and two Cron Triggers. The reader and illustrations work without API keys. Optional summaries use OpenRouter’s free models. Choose Newspaper, Encarta or Terminal from the masthead. Search with Cmd/Ctrl+K; the reading style, dark mode and saved articles are stored locally in the browser.
 
 ## Local preview
 
