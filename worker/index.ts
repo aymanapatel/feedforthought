@@ -1,0 +1,188 @@
+import { listSources, query, poll } from './db.ts'
+import { SUMMARY_CRON, summarize } from './summaries.ts'
+import type { Env, Article } from './types.ts'
+const feeds = { 'news://brief/today': 'brief', 'news://releases/latest': 'releases' }
+const tools = {
+  get_latest_news: 'Read the latest developer news',
+  search_news: 'Search article titles, summaries, sources and topics',
+  get_story_cluster: 'Read all coverage of a story by clusterId',
+  get_release_radar: 'Recent releases, optionally by category',
+  list_sources: 'List feed sources and their poll status',
+  get_security_advisories: 'Read recent security advisories',
+}
+const fields: Record<string, string[]> = {
+  search_news: ['query'],
+  get_story_cluster: ['clusterId'],
+  get_release_radar: ['category'],
+}
+async function mcp(req: Request, db: D1Database) {
+  if (req.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } })
+  if (req.headers.get('origin') && req.headers.get('origin') !== new URL(req.url).origin)
+    return new Response(null, { status: 403 })
+  let msg
+  try {
+    msg = (await req.json()) as any
+  } catch {
+    return Response.json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } })
+  }
+  const { id, method, params: p = {} } = msg ?? {}
+  const error = (code: number, message: string) =>
+    Response.json({ jsonrpc: '2.0', id: id ?? null, error: { code, message } })
+  if (msg?.jsonrpc !== '2.0' || typeof method !== 'string') return error(-32600, 'Invalid request')
+  if (id === undefined) return new Response(null, { status: 202 })
+  const send = (result: unknown) => Response.json({ jsonrpc: '2.0', id, result })
+  switch (method) {
+    case 'initialize':
+      return send({
+        protocolVersion: ['2025-11-25', '2025-06-18', '2025-03-26'].includes(p.protocolVersion)
+          ? p.protocolVersion
+          : '2025-06-18',
+        capabilities: { tools: {}, resources: {} },
+        serverInfo: { name: 'feedforthought', version: '1.0.0' },
+      })
+    case 'ping':
+      return send({})
+    case 'tools/list':
+      return send({
+        tools: Object.entries(tools).map(([name, description]) => ({
+          name,
+          description,
+          inputSchema: {
+            type: 'object',
+            properties: {
+              ...Object.fromEntries((fields[name] || []).map((k) => [k, { type: 'string' }])),
+              limit: { type: 'integer', minimum: 1, maximum: 50 },
+              offset: { type: 'integer', minimum: 0 },
+            },
+            required: name === 'get_release_radar' ? [] : fields[name] || [],
+          },
+        })),
+      })
+    case 'resources/list':
+      return send({
+        resources: Object.keys(feeds).map((uri) => ({
+          uri,
+          name: uri.includes('brief') ? "Today's brief" : 'Latest releases',
+          mimeType: 'application/json',
+        })),
+      })
+    case 'resources/templates/list':
+      return send({ resourceTemplates: [] })
+    case 'resources/read': {
+      if (!Object.hasOwn(feeds, p.uri)) return error(-32002, 'Unknown resource')
+      const data = await query(db, new URLSearchParams({ view: feeds[p.uri as keyof typeof feeds] }))
+      return send({ contents: [{ uri: p.uri, mimeType: 'application/json', text: JSON.stringify(data) }] })
+    }
+    case 'tools/call': {
+      const a = p.arguments || {}
+      if (!Object.hasOwn(tools, p.name)) return error(-32602, 'Unknown tool')
+      if (
+        p.name !== 'get_release_radar' &&
+        fields[p.name]?.some((k) => typeof a[k] !== 'string' || !a[k].trim())
+      )
+        return error(-32602, 'Missing ' + fields[p.name][0])
+      const page = new URLSearchParams({
+        view:
+          p.name === 'get_security_advisories'
+            ? 'security'
+            : p.name === 'get_release_radar'
+              ? 'releases'
+              : 'latest',
+        q: a.query || '',
+        category: a.category || '',
+        clusterId: a.clusterId || '',
+        limit: a.limit || 20,
+        offset: a.offset || 0,
+      })
+      const data =
+        p.name === 'list_sources'
+          ? (await listSources(db)).slice(
+              Math.max(0, Number(a.offset) || 0),
+              Math.max(0, Number(a.offset) || 0) + Math.min(50, Number(a.limit) || 50),
+            )
+          : await query(db, page)
+      return send({ content: [{ type: 'text', text: JSON.stringify(data) }] })
+    }
+    default:
+      return error(-32601, 'Method not found')
+  }
+}
+function syndicate(items: Article[], url: URL) {
+  const atom = url.pathname === '/atom.xml'
+  const esc = (s: string) =>
+    s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+  const home = esc(url.origin)
+  const entries = items
+    .map((a) => {
+      const name = '<title>' + esc(a.title) + '</title>',
+        link = esc(a.url)
+      return atom
+        ? '<entry>' +
+            name +
+            '<id>urn:feedforthought:' +
+            a.id +
+            '</id><link href="' +
+            link +
+            '"/><updated>' +
+            a.publishedAt +
+            '</updated><author><name>' +
+            esc(a.author) +
+            '</name></author><summary>' +
+            esc(a.summary) +
+            '</summary></entry>'
+        : '<item>' +
+            name +
+            '<guid isPermaLink="false">' +
+            a.id +
+            '</guid><link>' +
+            link +
+            '</link><description>' +
+            esc(a.summary) +
+            '</description><pubDate>' +
+            new Date(a.publishedAt).toUTCString() +
+            '</pubDate></item>'
+    })
+    .join('')
+  const xml = atom
+    ? '<feed xmlns="http://www.w3.org/2005/Atom"><title>Feedforthought</title><id>' +
+      home +
+      '/</id><link href="' +
+      home +
+      '/atom.xml" rel="self"/><updated>' +
+      (items[0]?.publishedAt || new Date().toISOString()) +
+      '</updated>' +
+      entries +
+      '</feed>'
+    : '<rss version="2.0"><channel><title>Feedforthought</title><description>Developer news and releases</description><link>' +
+      home +
+      '/</link>' +
+      entries +
+      '</channel></rss>'
+  return new Response('<?xml version="1.0" encoding="UTF-8"?>' + xml, {
+    headers: { 'Content-Type': 'application/' + (atom ? 'atom' : 'rss') + '+xml; charset=utf-8' },
+  })
+}
+export default {
+  async fetch(request: Request, { DB }: Env) {
+    const url = new URL(request.url)
+    switch (url.pathname) {
+      case '/mcp':
+        return mcp(request, DB)
+      case '/api/sources':
+        return Response.json({ sources: await listSources(DB) })
+      case '/api/articles':
+        return Response.json(await query(DB, url.searchParams))
+      case '/rss.xml':
+      case '/atom.xml':
+        return syndicate((await query(DB, new URLSearchParams())).articles, url)
+      default:
+        return new Response('Not found', { status: 404 })
+    }
+  },
+  async scheduled(event: ScheduledController, env: Env) {
+    if (event.cron === SUMMARY_CRON) {
+      const count = await summarize(env)
+      console.log('Stories summarized:', count)
+    } else await poll(env.DB)
+  },
+}

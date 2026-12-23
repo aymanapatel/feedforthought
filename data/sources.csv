@@ -1,0 +1,310 @@
+category,name,ecosystem,feed_type,feed_url,github_repo
+News,Oracle Java Blog,Java,rss,https://blogs.oracle.com/java/rss,
+News,Inside Java,Java,rss,https://inside.java/feed.xml,
+News,OpenJDK JEPs,Java,rss,https://openjdk.org/jeps/jeps.xml,
+News,Spring Blog,Java,rss,https://spring.io/blog.atom,
+News,Quarkus Blog,Java,rss,https://quarkus.io/feed.xml,
+News,Foojay,Java,rss,https://foojay.io/feed/,
+News,Java Code Geeks,Java,rss,https://www.javacodegeeks.com/feed,
+News,Baeldung,Java,rss,https://www.baeldung.com/feed,
+News,InfoQ Java,Java,rss,https://feed.infoq.com/java/,
+News,Gradle Blog,Java,rss,https://blog.gradle.org/feed.atom,
+News,JetBrains Kotlin,Java,rss,https://blog.jetbrains.com/kotlin/feed/,
+News,JetBrains IntelliJ IDEA,Java,rss,https://blog.jetbrains.com/idea/feed/,
+News,GitHub Blog,Engineering,rss,https://github.blog/feed/,
+News,Cloudflare Blog,Engineering,rss,https://blog.cloudflare.com/rss/,
+News,Netflix TechBlog,Engineering,rss,https://netflixtechblog.com/feed,
+News,AWS News,Engineering,rss,https://aws.amazon.com/blogs/aws/feed/,
+News,The Go Blog,Engineering,rss,https://go.dev/blog/feed.atom,
+News,Rust Blog,Engineering,rss,https://blog.rust-lang.org/feed.xml,
+News,Python Insider,Engineering,rss,https://blog.python.org/feeds/posts/default,
+News,TypeScript Blog,Engineering,rss,https://devblogs.microsoft.com/typescript/feed/,
+News,React Blog,Engineering,rss,https://react.dev/rss.xml,
+News,V8 Blog,Engineering,rss,https://v8.dev/blog.atom,
+News,Docker Blog,Engineering,rss,https://www.docker.com/blog/feed/,
+News,Kubernetes Blog,Engineering,rss,https://kubernetes.io/feed.xml,
+News,PostgreSQL News,Engineering,rss,https://www.postgresql.org/news.rss,
+News,Mozilla Hacks,Engineering,rss,https://hacks.mozilla.org/feed/,
+News,Deno Blog,Engineering,rss,https://deno.com/feed,
+News,Node.js Blog,Engineering,rss,https://nodejs.org/en/feed/blog.xml,
+News,Martin Fowler,Engineering,rss,https://martinfowler.com/feed.atom,
+News,SQLite News,Engineering,atom,https://github.com/sqlite/sqlite/commits/master.atom,
+News,WebKit Blog,Engineering,rss,https://webkit.org/feed/,
+News,.NET Blog,Engineering,rss,https://devblogs.microsoft.com/dotnet/feed/,
+Community,Hacker News,Community,json,https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=12,
+Community,DEV Community,Community,json,https://dev.to/api/articles?per_page=12,
+Community,Lobsters,Community,rss,https://lobste.rs/rss,
+Security,CISA KEV,Security,json,https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json,
+Security,GitHub Maven Advisories,Security,json,https://api.github.com/advisories?ecosystem=maven&per_page=10,
+Security,NVD,Security,json,https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=20,
+Security,GitHub Security,Security,rss,https://github.blog/security/feed/,
+Security,Krebs on Security,Security,rss,https://krebsonsecurity.com/feed/,
+Security,Debian Security,Security,rss,https://www.debian.org/security/dsa-long,
+Frameworks,Spring Boot,Java,github_releases,https://github.com/spring-projects/spring-boot/releases.atom,spring-projects/spring-boot
+Frameworks,Spring Framework,Java,github_releases,https://github.com/spring-projects/spring-framework/releases.atom,spring-projects/spring-framework
+Frameworks,Spring Security,Java,github_releases,https://github.com/spring-projects/spring-security/releases.atom,spring-projects/spring-security
+Frameworks,Spring Data JPA,Java,github_releases,https://github.com/spring-projects/spring-data-jpa/releases.atom,spring-projects/spring-data-jpa
+Frameworks,Spring Batch,Java,github_releases,https://github.com/spring-projects/spring-batch/releases.atom,spring-projects/spring-batch
+Frameworks,Spring AI,Java,github_releases,https://github.com/spring-projects/spring-ai/releases.atom,spring-projects/spring-ai
+Frameworks,LangChain4j,Java,github_releases,https://github.com/langchain4j/langchain4j/releases.atom,langchain4j/langchain4j
+Frameworks,Quarkus,Java,github_releases,https://github.com/quarkusio/quarkus/releases.atom,quarkusio/quarkus
+Frameworks,Micronaut Core,Java,github_releases,https://github.com/micronaut-projects/micronaut-core/releases.atom,micronaut-projects/micronaut-core
+Frameworks,Helidon,Java,github_releases,https://github.com/helidon-io/helidon/releases.atom,helidon-io/helidon
+Frameworks,Vert.x Web,Java,github_releases,https://github.com/vert-x3/vertx-web/releases.atom,vert-x3/vertx-web
+Frameworks,Javalin,Java,github_releases,https://github.com/javalin/javalin/releases.atom,javalin/javalin
+Frameworks,Dropwizard,Java,github_releases,https://github.com/dropwizard/dropwizard/releases.atom,dropwizard/dropwizard
+Frameworks,Flow,Java,github_releases,https://github.com/vaadin/flow/releases.atom,vaadin/flow
+Frameworks,Struts,Java,github_releases,https://github.com/apache/struts/releases.atom,apache/struts
+Frameworks,Camel,Java,github_releases,https://github.com/apache/camel/releases.atom,apache/camel
+Frameworks,Wicket,Java,github_releases,https://github.com/apache/wicket/releases.atom,apache/wicket
+Frameworks,Spring Cloud,Java,github_releases,https://github.com/spring-cloud/spring-cloud-release/releases.atom,spring-cloud/spring-cloud-release
+Frameworks,Spring Kafka,Java,github_releases,https://github.com/spring-projects/spring-kafka/releases.atom,spring-projects/spring-kafka
+Frameworks,Spring GraphQL,Java,github_releases,https://github.com/spring-projects/spring-graphql/releases.atom,spring-projects/spring-graphql
+Frameworks,Play Framework,Java,github_releases,https://github.com/playframework/playframework/releases.atom,playframework/playframework
+Frameworks,Ktor,Java,github_releases,https://github.com/ktorio/ktor/releases.atom,ktorio/ktor
+Frameworks,Keycloak,Java,github_releases,https://github.com/keycloak/keycloak/releases.atom,keycloak/keycloak
+Frameworks,Hibernate ORM,Java,github_releases,https://github.com/hibernate/hibernate-orm/releases.atom,hibernate/hibernate-orm
+Frameworks,Jakarta EE,Java,github_releases,https://github.com/jakartaee/platform/releases.atom,jakartaee/platform
+Libraries,Guava,Java,github_releases,https://github.com/google/guava/releases.atom,google/guava
+Libraries,Jackson Databind,Java,github_releases,https://github.com/FasterXML/jackson-databind/releases.atom,FasterXML/jackson-databind
+Libraries,JUnit,Java,github_releases,https://github.com/junit-team/junit-framework/releases.atom,junit-team/junit-framework
+Libraries,Mockito,Java,github_releases,https://github.com/mockito/mockito/releases.atom,mockito/mockito
+Libraries,Testcontainers,Java,github_releases,https://github.com/testcontainers/testcontainers-java/releases.atom,testcontainers/testcontainers-java
+Libraries,MapStruct,Java,github_releases,https://github.com/mapstruct/mapstruct/releases.atom,mapstruct/mapstruct
+Libraries,Lombok,Java,github_releases,https://github.com/projectlombok/lombok/releases.atom,projectlombok/lombok
+Libraries,Netty,Java,github_releases,https://github.com/netty/netty/releases.atom,netty/netty
+Libraries,Reactor Core,Java,github_releases,https://github.com/reactor/reactor-core/releases.atom,reactor/reactor-core
+Libraries,Resilience4j,Java,github_releases,https://github.com/resilience4j/resilience4j/releases.atom,resilience4j/resilience4j
+Libraries,HikariCP,Java,github_releases,https://github.com/brettwooldridge/HikariCP/releases.atom,brettwooldridge/HikariCP
+Libraries,Gson,Java,github_releases,https://github.com/google/gson/releases.atom,google/gson
+Libraries,OkHttp,Java,github_releases,https://github.com/square/okhttp/releases.atom,square/okhttp
+Libraries,Retrofit,Java,github_releases,https://github.com/square/retrofit/releases.atom,square/retrofit
+Libraries,Commons Lang,Java,github_releases,https://github.com/apache/commons-lang/releases.atom,apache/commons-lang
+Libraries,Commons Io,Java,github_releases,https://github.com/apache/commons-io/releases.atom,apache/commons-io
+Libraries,Log4j,Java,github_releases,https://github.com/apache/logging-log4j2/releases.atom,apache/logging-log4j2
+Libraries,Logback,Java,github_releases,https://github.com/qos-ch/logback/releases.atom,qos-ch/logback
+Libraries,SLF4J,Java,github_releases,https://github.com/qos-ch/slf4j/releases.atom,qos-ch/slf4j
+Libraries,Caffeine,Java,github_releases,https://github.com/ben-manes/caffeine/releases.atom,ben-manes/caffeine
+Libraries,Vavr,Java,github_releases,https://github.com/vavr-io/vavr/releases.atom,vavr-io/vavr
+Libraries,jOOQ,Java,github_releases,https://github.com/jOOQ/jOOQ/releases.atom,jOOQ/jOOQ
+Libraries,Liquibase,Java,github_releases,https://github.com/liquibase/liquibase/releases.atom,liquibase/liquibase
+Libraries,Flyway,Java,github_releases,https://github.com/flyway/flyway/releases.atom,flyway/flyway
+Libraries,gRPC Java,Java,github_releases,https://github.com/grpc/grpc-java/releases.atom,grpc/grpc-java
+Libraries,OpenTelemetry Java,Java,github_releases,https://github.com/open-telemetry/opentelemetry-java/releases.atom,open-telemetry/opentelemetry-java
+Libraries,Micrometer,Java,github_releases,https://github.com/micrometer-metrics/micrometer/releases.atom,micrometer-metrics/micrometer
+Libraries,MCP Java SDK,Java,github_releases,https://github.com/modelcontextprotocol/java-sdk/releases.atom,modelcontextprotocol/java-sdk
+Libraries,Lucene,Java,github_releases,https://github.com/apache/lucene/releases.atom,apache/lucene
+Libraries,Avro,Java,github_releases,https://github.com/apache/avro/releases.atom,apache/avro
+Libraries,Parquet Java,Java,github_releases,https://github.com/apache/parquet-java/releases.atom,apache/parquet-java
+Libraries,Bucket4J,Java,github_releases,https://github.com/bucket4j/bucket4j/releases.atom,bucket4j/bucket4j
+Libraries,Redisson,Java,github_releases,https://github.com/redisson/redisson/releases.atom,redisson/redisson
+Libraries,Jedis,Java,github_releases,https://github.com/redis/jedis/releases.atom,redis/jedis
+Libraries,Jsoup,Java,github_releases,https://github.com/jhy/jsoup/releases.atom,jhy/jsoup
+Languages,OpenJDK,Java,github_tags,https://github.com/openjdk/jdk/tags.atom,openjdk/jdk
+Languages,GraalVM,Java,github_releases,https://github.com/graalvm/graalvm-ce-builds/releases.atom,graalvm/graalvm-ce-builds
+Languages,Temurin 25,Java,github_releases,https://github.com/adoptium/temurin25-binaries/releases.atom,adoptium/temurin25-binaries
+Languages,Kotlin,Java,github_releases,https://github.com/JetBrains/kotlin/releases.atom,JetBrains/kotlin
+Languages,Scala,Java,github_releases,https://github.com/scala/scala/releases.atom,scala/scala
+Languages,Scala 3,Java,github_releases,https://github.com/scala/scala3/releases.atom,scala/scala3
+Languages,Clojure,Java,github_releases,https://github.com/clojure/clojure/releases.atom,clojure/clojure
+Languages,Groovy,Java,github_releases,https://github.com/apache/groovy/releases.atom,apache/groovy
+Languages,Rust,Languages,github_releases,https://github.com/rust-lang/rust/releases.atom,rust-lang/rust
+Languages,Go,Languages,github_tags,https://github.com/golang/go/tags.atom,golang/go
+Languages,Python,Languages,github_tags,https://github.com/python/cpython/tags.atom,python/cpython
+Languages,Node.js,Languages,github_releases,https://github.com/nodejs/node/releases.atom,nodejs/node
+Languages,Deno,Languages,github_releases,https://github.com/denoland/deno/releases.atom,denoland/deno
+Languages,Bun,Languages,github_releases,https://github.com/oven-sh/bun/releases.atom,oven-sh/bun
+Languages,TypeScript,Languages,github_releases,https://github.com/microsoft/TypeScript/releases.atom,microsoft/TypeScript
+Languages,Ruby,Languages,github_tags,https://github.com/ruby/ruby/tags.atom,ruby/ruby
+Languages,PHP,Languages,github_tags,https://github.com/php/php-src/tags.atom,php/php-src
+Languages,Swift,Languages,github_releases,https://github.com/swiftlang/swift/releases.atom,swiftlang/swift
+Languages,Dart,Languages,github_tags,https://github.com/dart-lang/sdk/tags.atom,dart-lang/sdk
+Languages,Elixir,Languages,github_releases,https://github.com/elixir-lang/elixir/releases.atom,elixir-lang/elixir
+Languages,Erlang,Languages,github_releases,https://github.com/erlang/otp/releases.atom,erlang/otp
+Languages,Zig,Languages,github_releases,https://github.com/ziglang/zig/releases.atom,ziglang/zig
+Languages,Julia,Languages,github_releases,https://github.com/julialang/julia/releases.atom,julialang/julia
+Languages,.NET Runtime,Languages,github_releases,https://github.com/dotnet/runtime/releases.atom,dotnet/runtime
+Languages,Roslyn,Languages,github_releases,https://github.com/dotnet/roslyn/releases.atom,dotnet/roslyn
+Languages,LLVM,Languages,github_releases,https://github.com/llvm/llvm-project/releases.atom,llvm/llvm-project
+Languages,Crystal,Languages,github_releases,https://github.com/crystal-lang/crystal/releases.atom,crystal-lang/crystal
+Languages,Ocaml,Languages,github_releases,https://github.com/ocaml/ocaml/releases.atom,ocaml/ocaml
+Languages,GHCup,Languages,github_releases,https://github.com/haskell/ghcup-hs/releases.atom,haskell/ghcup-hs
+Languages,Cargo,Languages,github_releases,https://github.com/rust-lang/cargo/releases.atom,rust-lang/cargo
+Languages,V8,Languages,github_tags,https://github.com/v8/v8/tags.atom,v8/v8
+Languages,Nim,Languages,github_releases,https://github.com/nim-lang/Nim/releases.atom,nim-lang/Nim
+Languages,Lua,Languages,github_releases,https://github.com/lua/lua/releases.atom,lua/lua
+Languages,Gleam,Languages,github_releases,https://github.com/gleam-lang/gleam/releases.atom,gleam-lang/gleam
+Frameworks,React,JavaScript,github_releases,https://github.com/facebook/react/releases.atom,facebook/react
+Frameworks,Vue.js,JavaScript,github_releases,https://github.com/vuejs/core/releases.atom,vuejs/core
+Frameworks,Angular,JavaScript,github_releases,https://github.com/angular/angular/releases.atom,angular/angular
+Frameworks,Svelte,JavaScript,github_releases,https://github.com/sveltejs/svelte/releases.atom,sveltejs/svelte
+Frameworks,Next.js,JavaScript,github_releases,https://github.com/vercel/next.js/releases.atom,vercel/next.js
+Frameworks,Nuxt,JavaScript,github_releases,https://github.com/nuxt/nuxt/releases.atom,nuxt/nuxt
+Frameworks,Astro,JavaScript,github_releases,https://github.com/withastro/astro/releases.atom,withastro/astro
+Frameworks,React Router,JavaScript,github_releases,https://github.com/remix-run/react-router/releases.atom,remix-run/react-router
+Frameworks,SvelteKit,JavaScript,github_releases,https://github.com/sveltejs/kit/releases.atom,sveltejs/kit
+Frameworks,SolidJS,JavaScript,github_releases,https://github.com/solidjs/solid/releases.atom,solidjs/solid
+Frameworks,Express,JavaScript,github_releases,https://github.com/expressjs/express/releases.atom,expressjs/express
+Frameworks,Fastify,JavaScript,github_releases,https://github.com/fastify/fastify/releases.atom,fastify/fastify
+Frameworks,NestJS,JavaScript,github_releases,https://github.com/nestjs/nest/releases.atom,nestjs/nest
+Frameworks,Hono,JavaScript,github_releases,https://github.com/honojs/hono/releases.atom,honojs/hono
+Frameworks,Koa,JavaScript,github_releases,https://github.com/koaJs/koa/releases.atom,koaJs/koa
+Frameworks,Tailwind CSS,JavaScript,github_releases,https://github.com/tailwindlabs/tailwindcss/releases.atom,tailwindlabs/tailwindcss
+Frameworks,Bootstrap,JavaScript,github_releases,https://github.com/twbs/bootstrap/releases.atom,twbs/bootstrap
+Frameworks,Material UI,JavaScript,github_releases,https://github.com/mui/material-ui/releases.atom,mui/material-ui
+Frameworks,Preact,JavaScript,github_releases,https://github.com/preactjs/preact/releases.atom,preactjs/preact
+Frameworks,Electron,JavaScript,github_releases,https://github.com/electron/electron/releases.atom,electron/electron
+Frameworks,Tauri,JavaScript,github_releases,https://github.com/tauri-apps/tauri/releases.atom,tauri-apps/tauri
+Frameworks,React Native,JavaScript,github_releases,https://github.com/facebook/react-native/releases.atom,facebook/react-native
+Frameworks,Expo,JavaScript,github_releases,https://github.com/expo/expo/releases.atom,expo/expo
+Frameworks,Ember.Js,JavaScript,github_releases,https://github.com/emberjs/ember.js/releases.atom,emberjs/ember.js
+Frameworks,Alpine.js,JavaScript,github_releases,https://github.com/alpinejs/alpine/releases.atom,alpinejs/alpine
+Frameworks,Lit,JavaScript,github_releases,https://github.com/lit/lit/releases.atom,lit/lit
+Frameworks,Angular Material,JavaScript,github_releases,https://github.com/angular/components/releases.atom,angular/components
+Frameworks,Marko,JavaScript,github_releases,https://github.com/marko-js/marko/releases.atom,marko-js/marko
+Frameworks,Django,Python,github_tags,https://github.com/django/django/tags.atom,django/django
+Frameworks,Flask,Python,github_releases,https://github.com/pallets/flask/releases.atom,pallets/flask
+Frameworks,Fastapi,Python,github_releases,https://github.com/fastapi/fastapi/releases.atom,fastapi/fastapi
+Frameworks,Starlette,Python,github_releases,https://github.com/encode/starlette/releases.atom,encode/starlette
+Frameworks,Celery,Python,github_releases,https://github.com/celery/celery/releases.atom,celery/celery
+Frameworks,Scrapy,Python,github_releases,https://github.com/scrapy/scrapy/releases.atom,scrapy/scrapy
+Frameworks,Tornado,Python,github_releases,https://github.com/tornadoWeb/tornado/releases.atom,tornadoWeb/tornado
+Frameworks,Pyramid,Python,github_releases,https://github.com/Pylons/pyramid/releases.atom,Pylons/pyramid
+Frameworks,Ruby on Rails,Web,github_releases,https://github.com/rails/rails/releases.atom,rails/rails
+Frameworks,Laravel,Web,github_releases,https://github.com/laravel/framework/releases.atom,laravel/framework
+Frameworks,Symfony,Web,github_releases,https://github.com/symfony/symfony/releases.atom,symfony/symfony
+Frameworks,ASP.NET Core,Web,github_releases,https://github.com/dotnet/aspnetcore/releases.atom,dotnet/aspnetcore
+Frameworks,Gin,Web,github_releases,https://github.com/gin-gonic/gin/releases.atom,gin-gonic/gin
+Frameworks,Fiber,Web,github_releases,https://github.com/gofiber/fiber/releases.atom,gofiber/fiber
+Frameworks,Echo,Web,github_releases,https://github.com/labstack/echo/releases.atom,labstack/echo
+Frameworks,Axum,Web,github_releases,https://github.com/tokio-rs/axum/releases.atom,tokio-rs/axum
+Frameworks,Actix Web,Web,github_releases,https://github.com/actix/actix-web/releases.atom,actix/actix-web
+Frameworks,Phoenix,Web,github_releases,https://github.com/phoenixframework/phoenix/releases.atom,phoenixframework/phoenix
+Frameworks,Flutter,Web,github_releases,https://github.com/flutter/flutter/releases.atom,flutter/flutter
+Databases,PostgreSQL,Databases,github_tags,https://github.com/postgres/postgres/tags.atom,postgres/postgres
+Databases,MySQL,Databases,github_tags,https://github.com/mysql/mysql-server/tags.atom,mysql/mysql-server
+Databases,MariaDB,Databases,github_tags,https://github.com/MariaDB/server/tags.atom,MariaDB/server
+Databases,SQLite,Databases,github_tags,https://github.com/sqlite/sqlite/tags.atom,sqlite/sqlite
+Databases,MongoDB,Databases,github_tags,https://github.com/mongodb/mongo/tags.atom,mongodb/mongo
+Databases,Redis,Databases,github_releases,https://github.com/redis/redis/releases.atom,redis/redis
+Databases,Valkey,Databases,github_releases,https://github.com/valkey-io/valkey/releases.atom,valkey-io/valkey
+Databases,Elasticsearch,Databases,github_releases,https://github.com/elastic/elasticsearch/releases.atom,elastic/elasticsearch
+Databases,OpenSearch,Databases,github_releases,https://github.com/opensearch-project/OpenSearch/releases.atom,opensearch-project/OpenSearch
+Databases,CockroachDB,Databases,github_releases,https://github.com/cockroachdb/cockroach/releases.atom,cockroachdb/cockroach
+Databases,ClickHouse,Databases,github_releases,https://github.com/clickhouse/clickhouse/releases.atom,clickhouse/clickhouse
+Databases,DuckDB,Databases,github_releases,https://github.com/duckdb/duckdb/releases.atom,duckdb/duckdb
+Databases,FoundationDB,Databases,github_releases,https://github.com/apple/foundationdb/releases.atom,apple/foundationdb
+Databases,TiKV,Databases,github_releases,https://github.com/tikv/tikv/releases.atom,tikv/tikv
+Databases,TiDB,Databases,github_releases,https://github.com/pingcap/tidb/releases.atom,pingcap/tidb
+Databases,Cassandra,Databases,github_releases,https://github.com/apache/cassandra/releases.atom,apache/cassandra
+Databases,Couchdb,Databases,github_releases,https://github.com/apache/couchdb/releases.atom,apache/couchdb
+Databases,Neo4j,Databases,github_releases,https://github.com/neo4j/neo4j/releases.atom,neo4j/neo4j
+Databases,InfluxDB,Databases,github_releases,https://github.com/influxdata/influxdb/releases.atom,influxdata/influxdb
+Databases,TimescaleDB,Databases,github_releases,https://github.com/timescale/timescaledb/releases.atom,timescale/timescaledb
+Databases,SurrealDB,Databases,github_releases,https://github.com/surrealdb/surrealdb/releases.atom,surrealdb/surrealdb
+Databases,ScyllaDB,Databases,github_releases,https://github.com/scylladb/scylladb/releases.atom,scylladb/scylladb
+Databases,etcd,Databases,github_releases,https://github.com/etcd-io/etcd/releases.atom,etcd-io/etcd
+Databases,Druid,Databases,github_releases,https://github.com/apache/druid/releases.atom,apache/druid
+Databases,Pinot,Databases,github_releases,https://github.com/apache/pinot/releases.atom,apache/pinot
+Databases,Hbase,Databases,github_releases,https://github.com/apache/hbase/releases.atom,apache/hbase
+Databases,Vitess,Databases,github_releases,https://github.com/vitessio/vitess/releases.atom,vitessio/vitess
+Databases,Percona Server,Databases,github_releases,https://github.com/percona/percona-server/releases.atom,percona/percona-server
+Databases,RocksDB,Databases,github_releases,https://github.com/facebook/rocksdb/releases.atom,facebook/rocksdb
+Databases,Dragonfly,Databases,github_releases,https://github.com/dragonflydb/dragonfly/releases.atom,dragonflydb/dragonfly
+Servers,Apache Tomcat,Infrastructure,github_tags,https://github.com/apache/tomcat/tags.atom,apache/tomcat
+Servers,Jetty,Infrastructure,github_releases,https://github.com/jetty/jetty.project/releases.atom,jetty/jetty.project
+Servers,WildFly,Infrastructure,github_releases,https://github.com/wildfly/wildfly/releases.atom,wildfly/wildfly
+Servers,GlassFish,Infrastructure,github_releases,https://github.com/eclipse-ee4j/glassfish/releases.atom,eclipse-ee4j/glassfish
+Servers,Open Liberty,Infrastructure,github_releases,https://github.com/OpenLiberty/open-liberty/releases.atom,OpenLiberty/open-liberty
+Servers,NGINX,Infrastructure,github_tags,https://github.com/nginx/nginx/tags.atom,nginx/nginx
+Servers,Caddy,Infrastructure,github_releases,https://github.com/caddyserver/caddy/releases.atom,caddyserver/caddy
+Servers,Envoy,Infrastructure,github_releases,https://github.com/envoyproxy/envoy/releases.atom,envoyproxy/envoy
+Servers,Traefik,Infrastructure,github_releases,https://github.com/traefik/traefik/releases.atom,traefik/traefik
+Servers,HAProxy,Infrastructure,github_releases,https://github.com/haproxy/haproxy/releases.atom,haproxy/haproxy
+Servers,Apache HTTP Server,Infrastructure,github_tags,https://github.com/apache/httpd/tags.atom,apache/httpd
+Servers,Apache Kafka,Infrastructure,github_tags,https://github.com/apache/kafka/tags.atom,apache/kafka
+Servers,Pulsar,Infrastructure,github_releases,https://github.com/apache/pulsar/releases.atom,apache/pulsar
+Servers,RabbitMQ,Infrastructure,github_releases,https://github.com/rabbitmq/rabbitmq-server/releases.atom,rabbitmq/rabbitmq-server
+Servers,NATS,Infrastructure,github_releases,https://github.com/nats-io/nats-server/releases.atom,nats-io/nats-server
+Servers,MinIO,Infrastructure,github_releases,https://github.com/minio/minio/releases.atom,minio/minio
+Servers,Grafana,Infrastructure,github_releases,https://github.com/grafana/grafana/releases.atom,grafana/grafana
+Servers,Prometheus,Infrastructure,github_releases,https://github.com/prometheus/prometheus/releases.atom,prometheus/prometheus
+Servers,Vault,Infrastructure,github_releases,https://github.com/hashicorp/vault/releases.atom,hashicorp/vault
+Servers,Consul,Infrastructure,github_releases,https://github.com/hashicorp/consul/releases.atom,hashicorp/consul
+Servers,CoreDNS,Infrastructure,github_releases,https://github.com/coreDNS/coredns/releases.atom,coreDNS/coredns
+Servers,Gunicorn,Infrastructure,github_releases,https://github.com/benoitc/gunicorn/releases.atom,benoitc/gunicorn
+Servers,Uvicorn,Infrastructure,github_releases,https://github.com/encode/uvicorn/releases.atom,encode/uvicorn
+Tools,Kubernetes,DevOps,github_releases,https://github.com/kubernetes/kubernetes/releases.atom,kubernetes/kubernetes
+Tools,Helm,DevOps,github_releases,https://github.com/helm/helm/releases.atom,helm/helm
+Tools,Docker Compose,DevOps,github_releases,https://github.com/docker/compose/releases.atom,docker/compose
+Tools,Moby,DevOps,github_releases,https://github.com/moby/moby/releases.atom,moby/moby
+Tools,Containerd,DevOps,github_releases,https://github.com/containerd/containerd/releases.atom,containerd/containerd
+Tools,Podman,DevOps,github_releases,https://github.com/containers/podman/releases.atom,containers/podman
+Tools,Terraform,DevOps,github_releases,https://github.com/hashicorp/terraform/releases.atom,hashicorp/terraform
+Tools,OpenTofu,DevOps,github_releases,https://github.com/opentofu/opentofu/releases.atom,opentofu/opentofu
+Tools,Pulumi,DevOps,github_releases,https://github.com/pulumi/pulumi/releases.atom,pulumi/pulumi
+Tools,Ansible,DevOps,github_releases,https://github.com/ansible/ansible/releases.atom,ansible/ansible
+Tools,Argo CD,DevOps,github_releases,https://github.com/argoproj/argo-cd/releases.atom,argoproj/argo-cd
+Tools,Istio,DevOps,github_releases,https://github.com/istio/istio/releases.atom,istio/istio
+Tools,K3S,DevOps,github_releases,https://github.com/k3s-io/k3s/releases.atom,k3s-io/k3s
+Tools,Minikube,DevOps,github_releases,https://github.com/kubernetes/minikube/releases.atom,kubernetes/minikube
+Tools,Kind,DevOps,github_releases,https://github.com/kubernetes-sigs/kind/releases.atom,kubernetes-sigs/kind
+Tools,Kustomize,DevOps,github_releases,https://github.com/kubernetes-sigs/kustomize/releases.atom,kubernetes-sigs/kustomize
+Tools,Trivy,DevOps,github_releases,https://github.com/aquasecurity/trivy/releases.atom,aquasecurity/trivy
+Tools,GitHub CLI,DevOps,github_releases,https://github.com/cli/cli/releases.atom,cli/cli
+Tools,GitHub Actions Runner,DevOps,github_releases,https://github.com/actions/runner/releases.atom,actions/runner
+Tools,Jenkins,DevOps,github_releases,https://github.com/jenkinsci/jenkins/releases.atom,jenkinsci/jenkins
+Tools,Gradle,DevOps,github_releases,https://github.com/gradle/gradle/releases.atom,gradle/gradle
+Tools,Apache Maven,DevOps,github_releases,https://github.com/apache/maven/releases.atom,apache/maven
+Tools,Bazel,DevOps,github_releases,https://github.com/bazelbuild/bazel/releases.atom,bazelbuild/bazel
+Tools,Sbt,DevOps,github_releases,https://github.com/sbt/sbt/releases.atom,sbt/sbt
+Tools,Gradle Profiler,DevOps,github_releases,https://github.com/gradle/gradle-profiler/releases.atom,gradle/gradle-profiler
+Tools,Spark,DevOps,github_releases,https://github.com/apache/spark/releases.atom,apache/spark
+Tools,Flink,DevOps,github_releases,https://github.com/apache/flink/releases.atom,apache/flink
+Tools,Git,DevOps,github_tags,https://github.com/git/git/tags.atom,git/git
+Tools,Neovim,DevOps,github_releases,https://github.com/neovim/neovim/releases.atom,neovim/neovim
+Tools,VS Code,DevOps,github_releases,https://github.com/microsoft/vscode/releases.atom,microsoft/vscode
+Tools,Zed,DevOps,github_releases,https://github.com/zed-industries/zed/releases.atom,zed-industries/zed
+Tools,Tmux,DevOps,github_releases,https://github.com/tmux/tmux/releases.atom,tmux/tmux
+Tools,ripgrep,DevOps,github_releases,https://github.com/BurntSushi/ripgrep/releases.atom,BurntSushi/ripgrep
+Tools,Bat,DevOps,github_releases,https://github.com/sharkdp/bat/releases.atom,sharkdp/bat
+Tools,Jq,DevOps,github_releases,https://github.com/jqlang/jq/releases.atom,jqlang/jq
+Tools,Yq,DevOps,github_releases,https://github.com/mikefarah/yq/releases.atom,mikefarah/yq
+Tools,Setup Bun,DevOps,github_releases,https://github.com/oven-sh/setup-bun/releases.atom,oven-sh/setup-bun
+Libraries,Vite,JavaScript,github_releases,https://github.com/vitejs/vite/releases.atom,vitejs/vite
+Libraries,Webpack,JavaScript,github_releases,https://github.com/webpack/webpack/releases.atom,webpack/webpack
+Libraries,Rollup,JavaScript,github_releases,https://github.com/rollup/rollup/releases.atom,rollup/rollup
+Libraries,esbuild,JavaScript,github_releases,https://github.com/evanw/esbuild/releases.atom,evanw/esbuild
+Libraries,Biome,JavaScript,github_releases,https://github.com/biomejs/biome/releases.atom,biomejs/biome
+Libraries,Eslint,JavaScript,github_releases,https://github.com/eslint/eslint/releases.atom,eslint/eslint
+Libraries,Prettier,JavaScript,github_releases,https://github.com/prettier/prettier/releases.atom,prettier/prettier
+Libraries,Vitest,JavaScript,github_releases,https://github.com/vitest-dev/vitest/releases.atom,vitest-dev/vitest
+Libraries,Jest,JavaScript,github_releases,https://github.com/jestjs/jest/releases.atom,jestjs/jest
+Libraries,Playwright,JavaScript,github_releases,https://github.com/microsoft/playwright/releases.atom,microsoft/playwright
+Libraries,Cypress,JavaScript,github_releases,https://github.com/cypress-io/cypress/releases.atom,cypress-io/cypress
+Libraries,Puppeteer,JavaScript,github_releases,https://github.com/puppeteer/puppeteer/releases.atom,puppeteer/puppeteer
+Libraries,Pnpm,JavaScript,github_releases,https://github.com/pnpm/pnpm/releases.atom,pnpm/pnpm
+Libraries,npm,JavaScript,github_releases,https://github.com/npm/cli/releases.atom,npm/cli
+Libraries,Yarn,JavaScript,github_releases,https://github.com/yarnpkg/berry/releases.atom,yarnpkg/berry
+Libraries,Prisma,JavaScript,github_releases,https://github.com/prisma/prisma/releases.atom,prisma/prisma
+Libraries,Drizzle ORM,JavaScript,github_releases,https://github.com/drizzle-team/drizzle-orm/releases.atom,drizzle-team/drizzle-orm
+Libraries,SQLAlchemy,Python,github_releases,https://github.com/sqlalchemy/sqlalchemy/releases.atom,sqlalchemy/sqlalchemy
+Libraries,Axios,JavaScript,github_releases,https://github.com/axios/axios/releases.atom,axios/axios
+Libraries,TanStack Query,JavaScript,github_releases,https://github.com/TanStack/query/releases.atom,TanStack/query
+Libraries,Redux,JavaScript,github_releases,https://github.com/reduxjs/redux/releases.atom,reduxjs/redux
+Libraries,Zustand,JavaScript,github_releases,https://github.com/pmndrs/zustand/releases.atom,pmndrs/zustand
+Libraries,Zod,JavaScript,github_releases,https://github.com/colinhacks/zod/releases.atom,colinhacks/zod
+Libraries,Lodash,JavaScript,github_releases,https://github.com/lodash/lodash/releases.atom,lodash/lodash
+Libraries,Date Fns,JavaScript,github_releases,https://github.com/date-fns/date-fns/releases.atom,date-fns/date-fns
+Libraries,Three.js,JavaScript,github_releases,https://github.com/mrdoob/three.js/releases.atom,mrdoob/three.js
+Libraries,D3.js,JavaScript,github_releases,https://github.com/d3/d3/releases.atom,d3/d3
+Libraries,Chart.js,JavaScript,github_releases,https://github.com/chartjs/Chart.js/releases.atom,chartjs/Chart.js
+Libraries,Socket.IO,JavaScript,github_releases,https://github.com/socketio/socket.io/releases.atom,socketio/socket.io
+Libraries,GraphQL.js,JavaScript,github_releases,https://github.com/graphql/graphql-js/releases.atom,graphql/graphql-js
+Libraries,MCP TypeScript SDK,JavaScript,github_releases,https://github.com/modelcontextprotocol/typescript-sdk/releases.atom,modelcontextprotocol/typescript-sdk
+Libraries,NumPy,Python,github_releases,https://github.com/numpy/numpy/releases.atom,numpy/numpy
+Libraries,Pandas,Python,github_releases,https://github.com/pandas-dev/pandas/releases.atom,pandas-dev/pandas
+Libraries,Scipy,Python,github_releases,https://github.com/scipy/scipy/releases.atom,scipy/scipy
+Libraries,Matplotlib,Python,github_releases,https://github.com/matplotlib/matplotlib/releases.atom,matplotlib/matplotlib
+Libraries,Pydantic,Python,github_releases,https://github.com/pydantic/pydantic/releases.atom,pydantic/pydantic
+Libraries,Requests,Python,github_releases,https://github.com/psf/requests/releases.atom,psf/requests

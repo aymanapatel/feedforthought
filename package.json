@@ -1,0 +1,40 @@
+{
+  "name": "feedforthought",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "npm run build && npm run db:local && node scripts/seed.mjs && wrangler dev --test-scheduled --port 8787",
+    "db:local": "wrangler d1 migrations apply DB --local && node scripts/import.mjs --local",
+    "sources": "node scripts/import.mjs",
+    "validate": "node --experimental-strip-types scripts/validate.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "deploy": "npm run build && wrangler deploy",
+    "refresh": "npm run db:local && node scripts/seed.mjs --refresh",
+    "test:browser": "node scripts/browser.mjs",
+    "check:deploy": "npm run build && wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "summarize": "node --experimental-strip-types scripts/summarize.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "entities": "^9.0.0",
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "csv-parse": "^7.0.3",
+    "simple-icons": "^16.41.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "wrangler": "^4.177.0"
+  }
+}
