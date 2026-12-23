@@ -8,6 +8,7 @@ import {
   ExternalLink,
   FileText,
   Layers,
+  MessageSquare,
   Monitor,
   Moon,
   Newspaper,
@@ -137,7 +138,9 @@ export function Header({
   sources: Source[]
   onSearch: () => void
 }) {
-  const [edition, setEdition] = useState(() => editions.find(([name]) => name === localStorage.edition)?.[0] ?? 'Newspaper'),
+  const [edition, setEdition] = useState(
+      () => editions.find(([name]) => name === localStorage.edition)?.[0] ?? 'Newspaper',
+    ),
     [dark, setDark] = useState(localStorage.dark === 'true')
   useEffect(() => {
     document.documentElement.dataset.edition = localStorage.edition = edition
@@ -294,10 +297,34 @@ export function SearchDialog({ close }: { close: () => void }) {
     </Modal>
   )
 }
+export const communities = [
+  { slug: 'hacker-news', name: 'Hacker News', site: 'https://news.ycombinator.com/' },
+  { slug: 'lobsters', name: 'Lobsters', site: 'https://lobste.rs/' },
+]
+
+export function Discussion({ a }: { a: Article }) {
+  if (!a.discussionUrl) return null
+  return (
+    <div className="discussion">
+      {a.points != null && (
+        <span>
+          {a.points} {a.points === 1 ? 'point' : 'points'}
+        </span>
+      )}
+      <a href={a.discussionUrl} target="_blank" rel="noreferrer" title={'Discussion on ' + a.sourceName}>
+        <MessageSquare size={13} />
+        {a.commentCount == null
+          ? 'Discussion'
+          : a.commentCount + (a.commentCount === 1 ? ' comment' : ' comments')}
+      </a>
+    </div>
+  )
+}
 export function SourceLine({ a }: { a: Article }) {
+  const community = communities.some((c) => c.slug === a.sourceSlug)
   return (
     <div className="byline">
-      <Link to={'/project/' + a.sourceSlug}>
+      <Link to={(community ? '/community/' : '/project/') + a.sourceSlug}>
         <Logo slug={a.sourceSlug} />
         {a.sourceName}
       </Link>
@@ -324,8 +351,13 @@ export function StoryDialog({ a, close, save }: { a: Article; close: () => void;
       </div>
       {a.summarySource === 'openrouter' && <div className="summary-credit">AI summary</div>}
       <p>{a.summary || 'Read the full story at ' + a.domain + '.'}</p>
+      <Discussion a={a} />
       <div className="author">
-        {a.author !== a.sourceName && <>By {a.author} · </>}
+        {a.author !== a.sourceName && (
+          <>
+            {a.discussionUrl ? 'Submitted by' : 'By'} {a.author} ·{' '}
+          </>
+        )}
         {new Date(a.publishedAt).toLocaleString()}
       </div>
       <div className="modalfoot">
@@ -343,7 +375,6 @@ export function Footer() {
       <strong>
         Feedforthought<span>.</span>
       </strong>
-      <Link to="/jdk">JDK &amp; JEPs</Link>
       <Link to="/community">Community</Link>
       <a href="/rss.xml">
         <Rss size={14} /> RSS
@@ -352,6 +383,7 @@ export function Footer() {
       <a href="/api/articles">
         API <ArrowUpRight size={13} />
       </a>
+      <Link to="/mcp-info">MCP</Link>
     </footer>
   )
 }

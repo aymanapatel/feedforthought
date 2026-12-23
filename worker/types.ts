@@ -24,6 +24,9 @@ export interface Article {
   summary: string
   summarySource?: 'openrouter' | 'publisher'
   author: string
+  discussionUrl?: string | null
+  points?: number | null
+  commentCount?: number | null
   primaryTopic: string
   topics: string[]
   releaseProject: string | null

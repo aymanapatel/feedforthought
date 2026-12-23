@@ -43,6 +43,7 @@ const aliases: Record<string, string> = {
   'tanstack-query': 'react',
 }
 export function markFor(value: string) {
+  if (Object.hasOwn(aliases, value)) return aliases[value]
   const slug = value
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')

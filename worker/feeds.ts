@@ -9,6 +9,9 @@ type Entry = {
   author?: string
   version?: string
   severity?: string
+  discussionUrl?: string
+  points?: number
+  commentCount?: number
 }
 
 function clean(s = '', size = 420) {
@@ -85,14 +88,27 @@ export function parseFeed(type: string, text: string): Entry[] {
         date: v.published_at,
         severity: v.severity,
       }
-    if (type === 'hn')
+    if (type === 'hn' || type === 'lobsters') {
+      const hn = type === 'hn'
+      const id = hn ? (v.objectID ?? v.id) : v.short_id
+      const discussionUrl = hn
+        ? /^\d+$/.test(String(id))
+          ? 'https://news.ycombinator.com/item?id=' + id
+          : undefined
+        : typeof id === 'string' && /^[a-z0-9]+$/.test(id)
+          ? 'https://lobste.rs/s/' + id
+          : undefined
       return {
         title: v.title,
-        url: v.url || 'https://news.ycombinator.com/item?id=' + (v.objectID || v.id),
-        summary: v.story_text || v.text,
+        url: v.url || discussionUrl || '',
+        summary: hn ? v.story_text || v.text : v.description_plain || v.description,
         date: v.created_at || new Date(v.time * 1000).toISOString(),
-        author: v.author || v.by,
+        author: hn ? v.author || v.by : v.submitter_user,
+        discussionUrl,
+        points: hn ? (v.points ?? v.score) : v.score,
+        commentCount: hn ? (v.num_comments ?? v.descendants) : v.comment_count,
       }
+    }
     return {
       title: v.title,
       url: v.url || v.external_url,
@@ -191,6 +207,11 @@ export function normalize(s: Source, e: Entry, now = Date.now()): Article | null
     title,
     summary: clean(e.summary),
     author: clean(e.author, 100) || s.name,
+    ...(e.discussionUrl && {
+      discussionUrl: e.discussionUrl,
+      points: Number.isSafeInteger(e.points) ? e.points : null,
+      commentCount: Number.isSafeInteger(e.commentCount) ? e.commentCount : null,
+    }),
     primaryTopic,
     topics: [...new Set([primaryTopic, s.ecosystem, s.category, security ? 'Security' : ''].filter(Boolean))],
     releaseProject: release ? s.name : null,
@@ -229,7 +250,7 @@ export async function download(s: Source, now = Date.now()) {
   let body = '',
     bytes = 0,
     count = 0
-  const xmlFeed = !['kev', 'dev', 'nvd', 'advisories', 'hn'].includes(s.type)
+  const xmlFeed = !['kev', 'dev', 'nvd', 'advisories', 'hn', 'lobsters'].includes(s.type)
   while (true) {
     const { done, value } = await reader.read()
     if (done) break

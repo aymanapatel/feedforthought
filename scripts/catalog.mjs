@@ -52,6 +52,7 @@ export function catalogue(path) {
       type = 'github'
     else if (/dev\.to\/api/.test(url)) type = 'dev'
     else if (/hn\.algolia|hacker-news\.firebaseio/.test(url)) type = 'hn'
+    else if (/^https:\/\/lobste\.rs\/(hottest|newest)\.json/.test(url)) type = 'lobsters'
     else if (/known_exploited|cisa\.gov/.test(url) && /json|kev/i.test(type + url)) type = 'kev'
     else if (/api\.github\.com\/advisories/.test(url)) type = 'advisories'
     else if (/services\.nvd\.nist/.test(url)) type = 'nvd'

@@ -16,8 +16,22 @@ import {
 } from 'lucide-react'
 import type { Article, Source } from '../worker/types'
 import { Engraving, IllustrationLibrary } from './Engraving'
-import { Header, Footer, Link, Menu, SourceLine, SearchDialog, StoryDialog, Logo, ago, nav } from './ui'
+import {
+  Header,
+  Footer,
+  Link,
+  Menu,
+  SourceLine,
+  SearchDialog,
+  StoryDialog,
+  Logo,
+  ago,
+  nav,
+  communities,
+  Discussion,
+} from './ui'
 import { projectsFor, companionsFor, type Project } from './companions'
+import { McpGuide } from './McpGuide'
 import './style.css'
 
 type Result = { articles: Article[]; hasMore: boolean }
@@ -195,6 +209,7 @@ function ReleaseRadar() {
 }
 function Rail({ open, companions }: { open: (a: Article) => void; companions?: Project[] }) {
   const alerts = useArticles('view=security&limit=12')
+  const highlights = useArticles('view=community-highlights&limit=2')
   return (
     <aside>
       {companions ? <CompanionProjects projects={companions} /> : <ReleaseRadar />}
@@ -219,17 +234,32 @@ function Rail({ open, companions }: { open: (a: Article) => void; companions?: P
           All advisories <ArrowRight />
         </Link>
       </section>
-      <section>
+      <section className="community-rail">
         <h2>
           <Layers />
-          Explore
+          Community
         </h2>
-        <Link to="/jdk" className="all">
-          JDK &amp; JEPs <ArrowRight />
-        </Link>
-        <Link to="/community" className="all">
-          Community <ArrowRight />
-        </Link>
+        {communities.map(({ slug, name }) => {
+          const story = highlights.items.find((a) => a.sourceSlug === slug)
+          return (
+            <div className="community-preview" key={slug}>
+              <Link to={'/community/' + slug} className="all">
+                <Logo slug={slug} />
+                {name}
+                <ArrowRight />
+              </Link>
+              {story && (
+                <>
+                  <button onClick={() => open(story)}>{story.title}</button>
+                  <div className="community-meta">
+                    <time>{ago(story.publishedAt)}</time>
+                    <Discussion a={story} />
+                  </div>
+                </>
+              )}
+            </div>
+          )
+        })}
       </section>
     </aside>
   )
@@ -278,6 +308,12 @@ function Row({ a, open, save }: Actions & { a: Article }) {
           <button onClick={() => open(a)}>{a.title}</button>
         </h3>
         {a.summary && <p>{a.summary}</p>}
+        {a.discussionUrl && (
+          <div className="community-meta">
+            <Discussion a={a} />
+            <span>{a.domain}</span>
+          </div>
+        )}
       </div>
       {save(a)}
     </article>
@@ -302,6 +338,7 @@ function Feed({
   const companions =
     view === 'project' ? (project ? companionsFor(project, sources, projects) : []) : undefined
   const search = new URLSearchParams(location.search).get('q') || ''
+  const community = view === 'community' ? communities.find((c) => c.slug === id) : undefined
   const query = new URLSearchParams({
     view: home
       ? filter === 'Community'
@@ -320,6 +357,7 @@ function Feed({
     else query.set('sourceSlug', id)
   }
   if (view === 'cluster') query.set('clusterId', id)
+  if (community) query.set('sourceSlug', community.slug)
   if (view === 'search') query.set('q', search)
   if (filter && !home) query.set('category', filter)
   if (home && filter && !['Community', 'Security', 'Releases'].includes(filter)) {
@@ -335,8 +373,7 @@ function Feed({
         project: project?.name || id,
         search: 'Results for “' + search + '”',
         saved: 'Saved articles',
-        jdk: 'JDK & JEPs',
-        community: 'Community',
+        community: community?.name || 'Community',
         latest: 'Latest news',
       } as Record<string, string>
     )[view] ||
@@ -379,6 +416,11 @@ function Feed({
         {lead && <Feature a={lead} open={open} save={save} />}
         <div className="section-head">
           <h2>{title}</h2>
+          {community && (
+            <a href={community.site} className="community-site" target="_blank" rel="noreferrer">
+              Visit site <ArrowUpRight size={15} />
+            </a>
+          )}
           {(home || releases) && (
             <div className="filters">
               <Menu label={<>{filter || (home ? 'All topics' : 'All categories')}</>}>
@@ -404,6 +446,19 @@ function Feed({
             </div>
           )}
         </div>
+        {view === 'community' && (
+          <div className="community-links">
+            <Link to="/community" className={!community ? 'active' : ''}>
+              All
+            </Link>
+            {communities.map(({ slug, name }) => (
+              <Link key={slug} to={'/community/' + slug} className={community?.slug === slug ? 'active' : ''}>
+                <Logo slug={slug} />
+                {name}
+              </Link>
+            ))}
+          </div>
+        )}
         {view === 'project' && project && (
           <div className="project-info">
             <Logo slug={id} />
@@ -516,19 +571,7 @@ function App() {
       {view === 'projects' || view === 'sources' ? (
         <Directory key={view} projects={view === 'projects'} sources={sources} />
       ) : view === 'mcp-info' ? (
-        <section className="directory">
-          <h1>MCP server</h1>
-          <p>
-            Connect an MCP client using Streamable HTTP at <code>{location.origin}/mcp</code>.
-          </p>
-          <p>
-            Browse the daily brief, search news, explore a story cluster, check releases, list sources or read
-            security advisories.
-          </p>
-          <p>
-            <code>news://brief/today</code> · <code>news://releases/latest</code>
-          </p>
-        </section>
+        <McpGuide />
       ) : (
         <Feed key={path} view={view} id={id} sources={sources} saved={saved} open={open} save={save} />
       )}

@@ -77,6 +77,62 @@ test('RSS, GitHub Atom and JSON feed shapes normalize safely', () => {
     'https://news.ycombinator.com/item?id=123',
   )
 })
+test('community polls retain the original article, link to the discussion and refresh votes', async (t) => {
+  const { db, raw } = database()
+  const insert = raw.prepare(
+    "INSERT INTO sources(slug,name,category,ecosystem,type,url,repo) VALUES(?,?,'Community','Community',?,?,'')",
+  )
+  insert.run('hacker-news', 'Hacker News', 'hn', 'https://hn.algolia.com/api/v1/search')
+  insert.run('lobsters', 'Lobsters', 'lobsters', 'https://lobste.rs/hottest.json')
+  const now = Date.now()
+  const created_at = new Date(now - 5000).toISOString()
+  let points = 12
+  t.mock.method(globalThis, 'fetch', async (url: URL) =>
+    url.hostname === 'lobste.rs'
+      ? Response.json([
+          {
+            short_id: 'ab12',
+            title: 'Question',
+            url: null,
+            created_at,
+            description_plain: 'Details',
+            submitter_user: 'alex',
+            score: 4,
+            comment_count: 0,
+          },
+        ])
+      : Response.json({
+          hits: [
+            {
+              objectID: '123',
+              title: 'Story',
+              url: 'https://example.org/story',
+              author: 'sam',
+              points,
+              num_comments: 7,
+              created_at,
+            },
+            { objectID: '124', title: 'Earlier', created_at: new Date(now - 30000).toISOString() },
+          ],
+        }),
+  )
+  await poll(db, now)
+  const preview = await query(db, new URLSearchParams('view=community-highlights'))
+  assert.equal(preview.articles.length, 2)
+  const lobster = preview.articles.find((a) => a.sourceSlug === 'lobsters')!
+  assert.equal(lobster.url, 'https://lobste.rs/s/ab12')
+  assert.equal(lobster.author, 'alex')
+  assert.equal(lobster.summary, 'Details')
+  assert.equal(lobster.commentCount, 0)
+  points = 22
+  await poll(db, now + 16 * 60000)
+  const hn = await query(db, new URLSearchParams('view=community&sourceSlug=hacker-news'))
+  assert.equal(hn.articles.length, 2)
+  assert.equal(hn.articles[0].points, 22)
+  assert.equal(hn.articles[0].commentCount, 7)
+  assert.equal(hn.articles[0].url, 'https://example.org/story')
+  assert.equal(hn.articles[0].discussionUrl, 'https://news.ycombinator.com/item?id=123')
+})
 test('cron bounds work, groups equivalent stories, handles dead URLs, conditionals and expiry', async (t) => {
   const { db, raw } = database()
   for (const name of ['a', 'b', 'c', 'd'])
@@ -114,7 +170,7 @@ test('the six MCP tools and both resources are callable and syndication uses XML
     "INSERT INTO sources(slug,name,category,ecosystem,type,url,repo) VALUES('x','x','News','Java','rss','https://example.org','')",
   )
   raw.exec(
-    "INSERT INTO articles VALUES('id','x','Example','example.org','https://example.org/a?b=1&c=2','Java & Kotlin','<text>','Author','Java','[]',NULL,NULL,0,'story',60,strftime('%Y-%m-%dT%H:%M:%fZ','now'),'News',0,NULL,NULL,0)",
+    "INSERT INTO articles(id,sourceSlug,sourceName,domain,url,title,summary,author,primaryTopic,topics,release,clusterId,importanceScore,publishedAt,category,security) VALUES('id','x','Example','example.org','https://example.org/a?b=1&c=2','Java & Kotlin','<text>','Author','Java','[]',0,'story',60,strftime('%Y-%m-%dT%H:%M:%fZ','now'),'News',0)",
   )
   const request = (path: string, opts?: RequestInit) =>
     worker.fetch(new Request('https://example.org' + path, opts), { DB: db })

@@ -7,6 +7,7 @@ const keep =
     .toLowerCase()
     .split(' ')
 const names = new Set(keep)
+for (const client of ['claude', 'claudecode', 'cursor', 'githubcopilot']) names.add(client)
 for (const { slug } of catalogue()) {
   const base = slug.replace(/-(blog|news|insider)$/, '')
   const compact = base.replaceAll('-', '')

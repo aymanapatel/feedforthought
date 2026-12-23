@@ -68,13 +68,15 @@ Page requests use D1 only for content. A shared URL, identifier (CVE/GHSA/JEP), 
 
 ## Interfaces
 
+- The Community sidebar links to `/community/hacker-news` and `/community/lobsters`. The poller reads Hacker News front-page stories via Algolia and the Lobsters hottest JSON feed. Scores and comment counts are snapshots, updated when a story reappears. Apply migration `0004_community.sql` before deploying the updated Worker. It upgrades the two default feed URLs and preserves custom subscriptions.
 - `/api/articles` returns `{articles, hasMore}`. Parameters: `view` (news, releases, security, brief, jdk, community, radar), `q`, `sourceSlug`, `category`, `topic`, `primaryTopic`, `clusterId`, `sort=top`, `limit` (1–50), `offset`.
 - `/api/sources` returns public feed definitions and health. `/rss.xml` and `/atom.xml` syndicate the latest 20 items.
+- The footer’s **MCP** link opens `/mcp-info` with client-specific setup instructions. Copy the server URL from the guide into your client; no API key is required.
 - `/mcp` is a stateless Streamable HTTP JSON-RPC POST endpoint. Tools: `get_latest_news`, `search_news` (query), `get_story_cluster` (clusterId), `get_release_radar` (optional category), `list_sources`, `get_security_advisories`. Resources: `news://brief/today` and `news://releases/latest`.
 
 ## Checks
 
 `npm test` uses isolated SQLite and mock feed responses. `npm run check:deploy` typechecks and bundles the frontend and Worker without publishing. For the browser smoke test, start the local fallback preview, run `npx playwright install chromium` once, then `npm run test:browser`. Alternatively set `CHROME_BIN` to an installed Chromium executable.
 
-The spot illustration is original SVG. Fonts are bundled via Fontsource; project marks come from Simple Icons and interface icons from Lucide. Article links, excerpts, names and marks belong to their respective publishers.
+The spot illustration is original SVG. Fonts are bundled via Fontsource; project marks come from Simple Icons, the [Antigravity icon](https://antigravity.google/favicon.svg) from Google, and the ChatGPT and Codex icons from [LobeHub](public/marks/lobehub-license.txt). Interface icons come from Lucide. Article links, excerpts, names and marks belong to their respective publishers.
 

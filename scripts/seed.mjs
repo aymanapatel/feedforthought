@@ -50,7 +50,11 @@ for (const a of items) {
       ) +
       ' WHERE EXISTS(SELECT 1 FROM sources WHERE slug=' +
       q(a.sourceSlug) +
-      ');',
+      ')' +
+      (a.discussionUrl
+        ? ' ON CONFLICT(id) DO UPDATE SET discussionUrl=excluded.discussionUrl,points=excluded.points,commentCount=excluded.commentCount,author=excluded.author,summary=excluded.summary WHERE articles.discussionUrl IS NULL'
+        : '') +
+      ';',
   )
 }
 execute(sql.join('\n'))

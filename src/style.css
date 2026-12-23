@@ -521,9 +521,63 @@ aside h2 svg {
 .all:hover {
   text-decoration: underline;
 }
-aside section:last-child a {
+.community-preview .all {
   display: flex;
-  justify-content: space-between;
+  gap: 9px;
+  margin: 0;
+}
+.community-preview .all svg {
+  margin-left: auto;
+}
+.community-preview {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.community-preview button {
+  display: block;
+  font-weight: 550;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  margin: 10px 0 6px;
+}
+.community-links,
+.community-meta,
+.discussion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 13px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.community-links {
+  gap: 6px 20px;
+  font-size: 14px;
+  font-weight: 550;
+  border-bottom: 1px solid var(--line);
+}
+.community-links a {
+  padding: 12px 0;
+}
+.community-links .active {
+  box-shadow: inset 0 -2px var(--red);
+}
+.community-site,
+.discussion a {
+  color: var(--red);
+  font-weight: 550;
+  gap: 5px;
+}
+.community-site:hover,
+.discussion a:hover {
+  text-decoration: underline;
+}
+.row-copy .community-meta {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.modal .discussion {
+  margin-bottom: 10px;
 }
 .alert {
   display: block;
@@ -1381,6 +1435,10 @@ select {
   .row-copy p {
     grid-area: 3/1;
     -webkit-line-clamp: 3;
+  }
+  .row-copy .community-meta {
+    grid-area: 4/1/5/3;
+    margin-top: 0;
   }
   .detail-art {
     width: 64%;

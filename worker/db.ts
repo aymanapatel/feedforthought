@@ -26,7 +26,20 @@ export async function poll(db: D1Database, now = Date.now()) {
             .bind(...articles.map((a) => a.id), ...articles.map((a) => a.url))
             .all<Article>()
           for (const a of articles) {
-            if (known.results.some((k) => k.id === a.id)) continue
+            if (known.results.some((k) => k.id === a.id)) {
+              if (a.discussionUrl) {
+                statements.push(
+                  db
+                    .prepare(
+                      `UPDATE articles SET discussionUrl=?1, points=?2, commentCount=?3, author=?4, summary=?5
+                     WHERE id=?6 AND (discussionUrl IS NOT ?1 OR points IS NOT ?2 OR commentCount IS NOT ?3
+                       OR author IS NOT ?4 OR summary IS NOT ?5)`,
+                    )
+                    .bind(a.discussionUrl, a.points, a.commentCount, a.author, a.summary, a.id),
+                )
+              }
+              continue
+            }
             const { relatedCount, ...row } = a
             row.clusterId =
               known.results.find((k) => k.url === a.url)?.clusterId || byUrl.get(a.url) || a.clusterId
@@ -105,6 +118,11 @@ export async function query(db: D1Database, params: URLSearchParams) {
   if (view === 'radar')
     where.push("release=1 AND releaseVersion GLOB '*[0-9].[0-9]*' AND releaseVersion NOT GLOB '*[^v.0-9]*'")
   if (view === 'community') where.push("category='Community'")
+  if (view === 'community-highlights')
+    where.push(`id IN (
+      (SELECT id FROM articles WHERE sourceSlug='hacker-news' ORDER BY publishedAt DESC LIMIT 1),
+      (SELECT id FROM articles WHERE sourceSlug='lobsters' ORDER BY publishedAt DESC LIMIT 1)
+    )`)
   if (view === 'jdk') where.push("(primaryTopic='Java' OR title LIKE '%JEP %')")
   for (const key of ['category', 'sourceSlug', 'clusterId', 'primaryTopic']) {
     if (get(key)) {

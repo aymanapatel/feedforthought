@@ -70,6 +70,7 @@ if (process.argv.includes('--snapshot')) {
       [
         ...pick((a) => !a.release && !a.security && a.category !== 'Community', 120),
         ...pick((a) => a.category === 'Community', 24),
+        ...pick((a) => a.sourceSlug === 'hacker-news' || a.sourceSlug === 'lobsters', 24),
         ...pick((a) => a.security, 36),
         ...pick((a) => a.release, 250),
         ...pick((a) => a.release && a.primaryTopic === 'Java', 30),

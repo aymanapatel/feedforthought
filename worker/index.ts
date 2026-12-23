@@ -1,15 +1,7 @@
 import { listSources, query, poll } from './db.ts'
 import { SUMMARY_CRON, summarize } from './summaries.ts'
 import type { Env, Article } from './types.ts'
-const feeds = { 'news://brief/today': 'brief', 'news://releases/latest': 'releases' }
-const tools = {
-  get_latest_news: 'Read the latest developer news',
-  search_news: 'Search article titles, summaries, sources and topics',
-  get_story_cluster: 'Read all coverage of a story by clusterId',
-  get_release_radar: 'Recent releases, optionally by category',
-  list_sources: 'List feed sources and their poll status',
-  get_security_advisories: 'Read recent security advisories',
-}
+import { resources, tools } from './mcpCatalog.ts'
 const fields: Record<string, string[]> = {
   search_news: ['query'],
   get_story_cluster: ['clusterId'],
@@ -60,17 +52,18 @@ async function mcp(req: Request, db: D1Database) {
       })
     case 'resources/list':
       return send({
-        resources: Object.keys(feeds).map((uri) => ({
+        resources: Object.entries(resources).map(([uri, { name }]) => ({
           uri,
-          name: uri.includes('brief') ? "Today's brief" : 'Latest releases',
+          name,
           mimeType: 'application/json',
         })),
       })
     case 'resources/templates/list':
       return send({ resourceTemplates: [] })
     case 'resources/read': {
-      if (!Object.hasOwn(feeds, p.uri)) return error(-32002, 'Unknown resource')
-      const data = await query(db, new URLSearchParams({ view: feeds[p.uri as keyof typeof feeds] }))
+      if (!Object.hasOwn(resources, p.uri)) return error(-32002, 'Unknown resource')
+      const { view } = resources[p.uri as keyof typeof resources]
+      const data = await query(db, new URLSearchParams({ view }))
       return send({ contents: [{ uri: p.uri, mimeType: 'application/json', text: JSON.stringify(data) }] })
     }
     case 'tools/call': {
