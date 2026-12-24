@@ -13,6 +13,7 @@ import {
   Search,
   Radar,
   Network,
+  Rss,
 } from 'lucide-react'
 import type { Article, Source } from '../worker/types'
 import { Engraving, IllustrationLibrary } from './Engraving'
@@ -365,6 +366,7 @@ function Feed({
     query.set('topic', filter)
   }
   const feed = useArticles(query.toString(), !local)
+  const subscription = new URLSearchParams([...query].filter(([k, v]) => v && !['limit', 'sort'].includes(k)))
   const items = local ? saved : feed.items
   const title =
     (
@@ -415,7 +417,14 @@ function Feed({
       <main>
         {lead && <Feature a={lead} open={open} save={save} />}
         <div className="section-head">
-          <h2>{title}</h2>
+          <h2>
+            {title}
+            {!local && view !== 'cluster' && (
+              <a href={'/rss.xml?' + subscription} className="feed-link" title={'RSS feed for ' + title}>
+                <Rss size={16} aria-label={'RSS feed for ' + title} />
+              </a>
+            )}
+          </h2>
           {community && (
             <a href={community.site} className="community-site" target="_blank" rel="noreferrer">
               Visit site <ArrowUpRight size={15} />

@@ -212,6 +212,20 @@ test('the six MCP tools and both resources are callable and syndication uses XML
     assert.equal((await rpc('resources/read', { uri })).result.contents[0].uri, uri)
   for (const path of ['/rss.xml', '/atom.xml'])
     assert.match(await (await request(path)).text(), /Java &amp; Kotlin/)
+  for (const [path, title, count] of [
+    ['/rss.xml?sourceSlug=x', 'Feedforthought: Example', 1],
+    ['/atom.xml?topic=Java', 'Feedforthought: Java', 0],
+    ['/rss.xml?view=releases', 'Feedforthought: releases', 0],
+    ['/atom.xml?q=<b>%26', 'Feedforthought: &lt;b&gt;&amp;', 0],
+  ] as const) {
+    const xml = await (await request(path)).text()
+    assert(xml.includes('<title>' + title + '</title>'), xml)
+    assert.equal(xml.split('Java &amp; Kotlin').length - 1, count, path)
+  }
+  assert.match(
+    await (await request('/atom.xml?view=news&sourceSlug=x')).text(),
+    /href="https:\/\/example.org\/atom.xml\?view=news&amp;sourceSlug=x" rel="self"/,
+  )
 })
 
 test('the six-column CSV handles quoting, AI exclusions, project exceptions and invalid URLs', async (t) => {
