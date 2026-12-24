@@ -165,7 +165,14 @@ test('cron bounds work, groups equivalent stories, handles dead URLs, conditiona
   const ranked = await query(db, new URLSearchParams('view=brief'))
   assert.equal(ranked.articles.length, 2)
   assert.equal(ranked.articles[0].relatedCount, 1)
-  assert.equal((await query(db, new URLSearchParams('q=JDK'))).articles.length, 1)
+  for (const [q, count] of [
+    ['JDK', 1],
+    ['availability jdk', 1],
+    ['"jdk availability"', 0],
+    ['"general availability"', 1],
+    ['jdk kotlin', 0],
+  ] as const)
+    assert.equal((await query(db, new URLSearchParams({ q }))).articles.length, count, q)
   await poll(db, now + 16 * 60000)
   assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM articles').get()?.n, 3)
   await poll(db, now + 91 * 86400000)
