@@ -24,6 +24,13 @@ function database() {
   }
   return { raw, db: db as unknown as D1Database }
 }
+// Node has no Cache API. A miss every time keeps the other tests uncached.
+const ctx = { waitUntil() {} } as unknown as ExecutionContext
+const caches = {
+  match: async (_: Request): Promise<Response | undefined> => undefined,
+  put: async (_: Request, __: Response) => {},
+}
+Object.assign(globalThis, { caches: { default: caches } })
 const base = {
   slug: 'source',
   name: 'Rust',
@@ -173,7 +180,7 @@ test('the six MCP tools and both resources are callable and syndication uses XML
     "INSERT INTO articles(id,sourceSlug,sourceName,domain,url,title,summary,author,primaryTopic,topics,release,clusterId,importanceScore,publishedAt,category,security) VALUES('id','x','Example','example.org','https://example.org/a?b=1&c=2','Java & Kotlin','<text>','Author','Java','[]',0,'story',60,strftime('%Y-%m-%dT%H:%M:%fZ','now'),'News',0)",
   )
   const request = (path: string, opts?: RequestInit) =>
-    worker.fetch(new Request('https://example.org' + path, opts), { DB: db })
+    worker.fetch(new Request('https://example.org' + path, opts), { DB: db }, ctx)
   const rpc = async (method: string, params = {}) =>
     (
       await request('/mcp', {
@@ -278,7 +285,7 @@ test('summary cron backfills, caches, checks IDs and retries incomplete batches 
   assert(result.articles.slice(1).every((a) => a.summary === 'From publisher'))
   assert.equal(raw.prepare("SELECT summary FROM articles WHERE id='id0'").get()?.summary, 'From publisher')
   for (const path of ['/rss.xml', '/atom.xml', '/api/articles']) {
-    const text = await (await worker.fetch(new Request('https://example.org' + path), env)).text()
+    const text = await (await worker.fetch(new Request('https://example.org' + path), env, ctx)).text()
     assert.match(text, /Java 25 is now available/)
     assert.doesNotMatch(text, /test-only|summaryRetryAt|aiSummary/)
   }
@@ -293,4 +300,56 @@ test('summary cron backfills, caches, checks IDs and retries incomplete batches 
   assert.equal(await summarize(env, now + 90 * 60000), 0)
   assert.equal(calls.length, 4)
   assert(!calls[3].stories.some((a: any) => a.id === 'id0'))
+})
+test('repeat reads come from the cache, failures and MCP calls do not', async (t) => {
+  const { db } = database()
+  let reads = 0
+  const counted = {
+    ...db,
+    prepare: (sql: string) => {
+      reads++
+      return db.prepare(sql)
+    },
+  } as D1Database
+  const store = new Map<string, Response>()
+  t.mock.method(caches, 'match', async (r: Request) => store.get(r.url)?.clone())
+  t.mock.method(caches, 'put', async (r: Request, res: Response) => void store.set(r.url, res))
+  const pending: Promise<unknown>[] = []
+  const wait = { waitUntil: (p: Promise<unknown>) => pending.push(p) } as unknown as ExecutionContext
+  const get = async (path: string, DB = counted, init?: RequestInit) => {
+    const res = await worker.fetch(new Request('https://example.org' + path, init), { DB }, wait)
+    await Promise.all(pending)
+    return res
+  }
+  for (const [path, seconds] of [
+    ['/api/sources', 300],
+    ['/api/articles?view=news', 60],
+    ['/api/articles?view=releases', 60],
+    ['/rss.xml', 60],
+    ['/atom.xml', 60],
+  ] as const) {
+    const before = reads
+    const first = await get(path)
+    assert.equal(first.headers.get('cache-control'), 'public, max-age=' + seconds)
+    const body = await first.text()
+    assert.equal(await (await get(path)).text(), body)
+    assert.equal(reads, before + 1, path)
+  }
+  const size = store.size
+  const broken = {
+    prepare() {
+      throw Error('D1 unavailable')
+    },
+  } as unknown as D1Database
+  await assert.rejects(get('/api/articles?view=jdk', broken), /D1 unavailable/)
+  const before = reads
+  const body = JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'tools/call',
+    params: { name: 'list_sources' },
+  })
+  for (let i = 0; i < 2; i++) await get('/mcp', counted, { method: 'POST', body })
+  assert.equal(reads, before + 2)
+  assert.equal(store.size, size)
 })
