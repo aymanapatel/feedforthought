@@ -159,6 +159,7 @@ test('cron bounds work, groups equivalent stories, handles dead URLs, conditiona
     })
   })
   const now = Date.now()
+  raw.prepare("UPDATE sources SET nextPoll=? WHERE slug='d'").run(now + 1)
   await poll(db, now)
   assert.equal(calls.length, 3)
   assert.equal(raw.prepare("SELECT status FROM sources WHERE slug='c'").get()?.status, 'dead')
@@ -358,4 +359,52 @@ test('repeat reads come from the cache, failures and MCP calls do not', async (t
   for (let i = 0; i < 2; i++) await get('/mcp', counted, { method: 'POST', body })
   assert.equal(reads, before + 2)
   assert.equal(store.size, size)
+})
+test('a full poll stays within the free D1 query limit and an interrupted one is not repeated', async (t) => {
+  const { db, raw } = database()
+  const add = raw.prepare(
+    "INSERT INTO sources(slug,name,category,ecosystem,type,url,repo,nextPoll) VALUES(?,?,'News','Java','rss',?,'',?)",
+  )
+  for (let i = 0; i < 8; i++) add.run('s' + i, 's' + i, 'https://s' + i + '.example.org/feed', i)
+  let queries = 0
+  const counted = {
+    prepare(sql: string) {
+      const stmt = db.prepare(sql)
+      return {
+        bind(...args: any[]) {
+          queries++
+          return stmt.bind(...args)
+        },
+      }
+    },
+    batch: db.batch,
+  } as unknown as D1Database
+  let calls = 0
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls++
+    const items = Array.from(
+      { length: 10 },
+      (_, i) => `<item><title>Post ${calls}-${i} it's "new"</title><link>/a${i}</link></item>`,
+    )
+    return new Response('<rss>' + items.join('') + '</rss>')
+  })
+  const now = Date.now()
+  await poll(counted, now)
+  assert.equal(calls, 6)
+  assert(queries <= 50, 'used ' + queries)
+  const { articles } = await query(db, new URLSearchParams('limit=50&sourceSlug=s0'))
+  assert.equal(articles.length, 10)
+  assert.deepEqual(articles[0].topics, ['Java', 'News'])
+  assert.equal(articles[0].release, false)
+  assert.equal(articles[0].severity, null)
+  assert.match(articles[0].title, /it's "new"$/)
+
+  const cut = {
+    ...db,
+    batch: async () => {
+      throw Error('CPU limit')
+    },
+  } as unknown as D1Database
+  await assert.rejects(poll(cut, now + 1), /CPU limit/)
+  assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM sources WHERE nextPoll<=?').get(now + 1)?.n, 0)
 })
