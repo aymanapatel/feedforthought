@@ -5,6 +5,7 @@ type Entry = {
   title: string
   url: string
   date: string
+  tags?: string[]
   summary?: string
   author?: string
   version?: string
@@ -39,6 +40,7 @@ function xml(text: string): Entry[] {
     const author = get('author')
     entries.push({
       title: get('title'),
+      tags: Array.from(compact.matchAll(/<category\b[^>]*\bterm=["']([^"']+)["']/gi), (m) => m[1]),
       url: clean(link || get('link') || get('guid'), 2048),
       date: get('published') || get('pubDate') || get('dc:date') || get('updated'),
       summary: get('summary') || get('description') || get('content') || get('content:encoded'),
@@ -167,6 +169,10 @@ export function normalize(s: Source, e: Entry, now = Date.now()): Article | null
   if (!Number.isFinite(date) || date < now - 90 * 86400000 || date > now + 3600000) return null
   const raw = clean(e.title, 220)
   if (!raw) return null
+  if (link.hostname === 'simonwillison.net') {
+    const ai = /\b(?:ai|artificial intelligence|machine learning|llms?|large language models?|openai|anthropic|claude|chatgpt|gpt|gemini|coding[- ]agents?|vibe[- ]coding)\b/i
+    if (ai.test(raw) || e.tags?.some((tag) => ai.test(tag))) return null
+  }
   const security =
     s.category.toLowerCase() === 'security' ||
     ['advisories', 'nvd', 'kev'].includes(s.type) ||
@@ -197,7 +203,9 @@ export function normalize(s: Source, e: Entry, now = Date.now()): Article | null
         : 42
       : s.category === 'Community'
         ? 28
-        : 54
+        : s.category === 'Independent Writers' || s.category === 'Engineering Blogs'
+          ? 58
+          : 54
   return {
     id: hash(s.slug + '|' + link.href),
     sourceSlug: s.slug,

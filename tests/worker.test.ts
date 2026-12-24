@@ -207,6 +207,21 @@ test('the six MCP tools and both resources are callable and syndication uses XML
     assert.match(await (await request(path)).text(), /Java &amp; Kotlin/)
 })
 
+test('rank writers and engineering blogs above news and filter only Willison’s AI posts', () => {
+  const source = { ...base, type: 'atom', url: 'https://simonwillison.net/atom/entries/' }
+  const [post] = parseFeed(
+    'atom',
+    '<feed><entry><title>New tools</title><link href="/tools"/><category term="llms"/></entry></feed>',
+  )
+  assert.equal(normalize(source, post), null)
+  assert.equal(normalize(source, { ...post, tags: [], title: 'Trying Claude' }), null)
+  assert.ok(normalize({ ...source, url: 'https://example.org/' }, post))
+  const article = { ...post, tags: ['sqlite'] }
+  const score = (category: string) => normalize({ ...source, category }, article)!.importanceScore
+  assert.ok(score('Independent Writers') > score('News'))
+  assert.ok(score('Engineering Blogs') > score('News'))
+})
+
 test('the six-column CSV handles quoting, AI exclusions, project exceptions and invalid URLs', async (t) => {
   const { catalogue } = await import('../scripts/catalog.mjs')
   const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs')

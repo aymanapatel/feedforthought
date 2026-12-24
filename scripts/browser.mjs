@@ -89,7 +89,7 @@ try {
   await page.locator('.more-nav summary').click()
   await page.getByRole('link', { name: 'Sources', exact: true }).click()
   await page.locator('.source').first().waitFor()
-  assert.equal(await page.locator('.source').count(), 309)
+  assert.equal(await page.locator('.source').count(), 361)
   await snap('sources')
   assert.deepEqual(errors, [])
 } finally {

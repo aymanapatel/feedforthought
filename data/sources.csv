@@ -5,7 +5,6 @@ News,OpenJDK JEPs,Java,rss,https://openjdk.org/jeps/jeps.xml,
 News,Spring Blog,Java,rss,https://spring.io/blog.atom,
 News,Quarkus Blog,Java,rss,https://quarkus.io/feed.xml,
 News,Foojay,Java,rss,https://foojay.io/feed/,
-News,Java Code Geeks,Java,rss,https://www.javacodegeeks.com/feed,
 News,Baeldung,Java,rss,https://www.baeldung.com/feed,
 News,InfoQ Java,Java,rss,https://feed.infoq.com/java/,
 News,Gradle Blog,Java,rss,https://blog.gradle.org/feed.atom,
@@ -28,11 +27,71 @@ News,Mozilla Hacks,Engineering,rss,https://hacks.mozilla.org/feed/,
 News,Deno Blog,Engineering,rss,https://deno.com/feed,
 News,Node.js Blog,Engineering,rss,https://nodejs.org/en/feed/blog.xml,
 News,Martin Fowler,Engineering,rss,https://martinfowler.com/feed.atom,
-News,SQLite News,Engineering,atom,https://github.com/sqlite/sqlite/commits/master.atom,
 News,WebKit Blog,Engineering,rss,https://webkit.org/feed/,
 News,.NET Blog,Engineering,rss,https://devblogs.microsoft.com/dotnet/feed/,
+Independent Writers,Julia Evans,Engineering,atom,https://jvns.ca/atom.xml,
+Independent Writers,Dan Luu,Engineering,atom,https://danluu.com/atom.xml,
+Independent Writers,Brendan Gregg,Engineering,rss,https://www.brendangregg.com/blog/rss.xml,
+Independent Writers,Eli Bendersky,Engineering,atom,https://eli.thegreenplace.net/feeds/all.atom.xml,
+Independent Writers,Simon Willison,Engineering,atom,https://simonwillison.net/atom/entries/,
+Independent Writers,The Pragmatic Engineer,Engineering,rss,https://newsletter.pragmaticengineer.com/feed,
+Independent Writers,Charity Majors,Engineering,rss,https://charity.wtf/feed/,
+Independent Writers,Marc Brooker,Engineering,rss,https://brooker.co.za/blog/rss.xml,
+Independent Writers,Martin Kleppmann,Engineering,rss,https://feeds.feedburner.com/martinkl,
+Independent Writers,Thorsten Ball,Engineering,atom,https://thorstenball.com/atom.xml,
+Independent Writers,Hillel Wayne,Engineering,rss,https://buttondown.com/hillelwayne/rss,
+Independent Writers,ByteByteGo,Engineering,rss,https://blog.bytebytego.com/feed,
+Independent Writers,Arpit Bhayani,Engineering,rss,https://arpitbhayani.me/rss.xml,
+Independent Writers,Josh Comeau,Engineering,rss,https://www.joshwcomeau.com/rss.xml,
+Independent Writers,Dan Abramov,Engineering,rss,https://overreacted.io/rss.xml,
+Independent Writers,Kent C. Dodds,Engineering,rss,https://kentcdodds.com/blog/rss.xml,
+Independent Writers,fasterthanli.me,Engineering,rss,https://fasterthanli.me/index.xml,
+Engineering Blogs,Slack Engineering,Engineering,rss,https://slack.engineering/feed/,
+Engineering Blogs,Spotify Engineering,Engineering,rss,https://engineering.atspotify.com/feed/,
+Engineering Blogs,Airbnb Engineering,Engineering,rss,https://medium.com/feed/airbnb-engineering,
+Engineering Blogs,Pinterest Engineering,Engineering,rss,https://medium.com/feed/pinterest-engineering,
+Engineering Blogs,Meta Engineering,Engineering,rss,https://engineering.fb.com/feed/,
+Engineering Blogs,Dropbox Tech,Engineering,rss,https://dropbox.tech/feed,
+Engineering Blogs,Shopify Engineering,Engineering,atom,https://shopify.engineering/blog.atom,
+Engineering Blogs,DoorDash Engineering,Engineering,rss,https://careersatdoordash.com/feed/,
+Engineering Blogs,Deliveroo Engineering,Engineering,rss,https://deliveroo.engineering/feed.xml,
+Engineering Blogs,Wise Engineering,Engineering,rss,https://medium.com/feed/wise-engineering,
+Engineering Blogs,Datadog Engineering,Engineering,rss,https://www.datadoghq.com/blog/engineering/index.xml,
+News,Grafana Labs Blog,Engineering,rss,https://grafana.com/blog/index.xml,
+News,LWN.net,Engineering,rss,https://lwn.net/headlines/rss,
+News,IEEE Spectrum Computing,Engineering,rss,https://spectrum.ieee.org/feeds/topic/computing.rss,
+News,The Register,Engineering,atom,https://www.theregister.com/headlines.atom,
+News,Ars Technica,Engineering,rss,https://feeds.arstechnica.com/arstechnica/technology-lab,
+News,InfoQ Architecture,Engineering,rss,https://feed.infoq.com/architecture-design/,
+News,The New Stack,Engineering,rss,https://thenewstack.io/feed/,
+News,Software Engineering Daily,Engineering,rss,https://softwareengineeringdaily.com/feed/,
+News,Changelog,Engineering,rss,https://changelog.com/feed,
+News,Smashing Magazine,Engineering,rss,https://www.smashingmagazine.com/feed/,
+News,CSS-Tricks,Engineering,rss,https://css-tricks.com/feed/,
+News,web.dev,Engineering,rss,https://web.dev/static/blog/feed.xml,
+News,Chrome Developers,Engineering,rss,https://developer.chrome.com/static/blog/feed.xml,
+News,MDN Blog,Engineering,rss,https://developer.mozilla.org/en-US/blog/rss.xml,
+News,A List Apart,Engineering,rss,https://alistapart.com/main/feed/,
+News,Oxide Computer Company,Engineering,rss,https://oxide.computer/blog/feed,
+News,Stack Overflow Blog,Engineering,rss,https://stackoverflow.blog/feed/,
+News,PlanetScale Blog,Databases,atom,https://planetscale.com/blog/feed.atom,
+News,Neon Blog,Databases,rss,https://neon.com/blog/rss.xml,
+News,Cockroach Labs Blog,Databases,rss,https://cockroachlabs.com/rss.xml,
+News,ClickHouse Blog,Databases,rss,https://clickhouse.com/rss.xml,
+News,Percona Blog,Databases,rss,https://www.percona.com/blog/feed/,
+News,Crunchy Data Blog,Databases,rss,https://www.crunchydata.com/blog/rss.xml,
+News,Tiger Data Blog,Databases,rss,https://www.tigerdata.com/blog/rss,
+News,Google Cloud DevOps & SRE,DevOps,rss,https://cloudblog.withgoogle.com/products/devops-sre/rss/,
+News,HashiCorp Blog,DevOps,rss,https://www.hashicorp.com/blog/feed.xml,
+News,CNCF Blog,DevOps,rss,https://www.cncf.io/blog/feed/,
+News,Tailscale Blog,DevOps,rss,https://tailscale.com/blog/index.xml,
+News,Fly.io Blog,DevOps,rss,https://fly.io/blog/feed.xml,
+News,Fastly Blog,DevOps,rss,https://www.fastly.com/blog_rss.xml,
+Security,Google Project Zero,Security,rss,https://googleprojectzero.blogspot.com/feeds/posts/default,
+Security,PortSwigger Research,Security,rss,https://portswigger.net/research/rss,
+Security,Trail of Bits Blog,Security,rss,https://blog.trailofbits.com/index.xml,
+Security,Mozilla Security Blog,Security,rss,https://blog.mozilla.org/security/feed/,
 Community,Hacker News,Community,json,https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=12,
-Community,DEV Community,Community,json,https://dev.to/api/articles?per_page=12,
 Community,Lobsters,Community,json,https://lobste.rs/hottest.json,
 Security,CISA KEV,Security,json,https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json,
 Security,GitHub Maven Advisories,Security,json,https://api.github.com/advisories?ecosystem=maven&per_page=10,
@@ -45,8 +104,6 @@ Frameworks,Spring Framework,Java,github_releases,https://github.com/spring-proje
 Frameworks,Spring Security,Java,github_releases,https://github.com/spring-projects/spring-security/releases.atom,spring-projects/spring-security
 Frameworks,Spring Data JPA,Java,github_releases,https://github.com/spring-projects/spring-data-jpa/releases.atom,spring-projects/spring-data-jpa
 Frameworks,Spring Batch,Java,github_releases,https://github.com/spring-projects/spring-batch/releases.atom,spring-projects/spring-batch
-Frameworks,Spring AI,Java,github_releases,https://github.com/spring-projects/spring-ai/releases.atom,spring-projects/spring-ai
-Frameworks,LangChain4j,Java,github_releases,https://github.com/langchain4j/langchain4j/releases.atom,langchain4j/langchain4j
 Frameworks,Quarkus,Java,github_releases,https://github.com/quarkusio/quarkus/releases.atom,quarkusio/quarkus
 Frameworks,Micronaut Core,Java,github_releases,https://github.com/micronaut-projects/micronaut-core/releases.atom,micronaut-projects/micronaut-core
 Frameworks,Helidon,Java,github_releases,https://github.com/helidon-io/helidon/releases.atom,helidon-io/helidon
@@ -92,7 +149,6 @@ Libraries,Flyway,Java,github_releases,https://github.com/flyway/flyway/releases.
 Libraries,gRPC Java,Java,github_releases,https://github.com/grpc/grpc-java/releases.atom,grpc/grpc-java
 Libraries,OpenTelemetry Java,Java,github_releases,https://github.com/open-telemetry/opentelemetry-java/releases.atom,open-telemetry/opentelemetry-java
 Libraries,Micrometer,Java,github_releases,https://github.com/micrometer-metrics/micrometer/releases.atom,micrometer-metrics/micrometer
-Libraries,MCP Java SDK,Java,github_releases,https://github.com/modelcontextprotocol/java-sdk/releases.atom,modelcontextprotocol/java-sdk
 Libraries,Lucene,Java,github_releases,https://github.com/apache/lucene/releases.atom,apache/lucene
 Libraries,Avro,Java,github_releases,https://github.com/apache/avro/releases.atom,apache/avro
 Libraries,Parquet Java,Java,github_releases,https://github.com/apache/parquet-java/releases.atom,apache/parquet-java
@@ -128,7 +184,6 @@ Languages,Roslyn,Languages,github_releases,https://github.com/dotnet/roslyn/rele
 Languages,LLVM,Languages,github_releases,https://github.com/llvm/llvm-project/releases.atom,llvm/llvm-project
 Languages,Crystal,Languages,github_releases,https://github.com/crystal-lang/crystal/releases.atom,crystal-lang/crystal
 Languages,Ocaml,Languages,github_releases,https://github.com/ocaml/ocaml/releases.atom,ocaml/ocaml
-Languages,GHCup,Languages,github_releases,https://github.com/haskell/ghcup-hs/releases.atom,haskell/ghcup-hs
 Languages,Cargo,Languages,github_releases,https://github.com/rust-lang/cargo/releases.atom,rust-lang/cargo
 Languages,V8,Languages,github_tags,https://github.com/v8/v8/tags.atom,v8/v8
 Languages,Nim,Languages,github_releases,https://github.com/nim-lang/Nim/releases.atom,nim-lang/Nim
@@ -258,7 +313,6 @@ Tools,Gradle,DevOps,github_releases,https://github.com/gradle/gradle/releases.at
 Tools,Apache Maven,DevOps,github_releases,https://github.com/apache/maven/releases.atom,apache/maven
 Tools,Bazel,DevOps,github_releases,https://github.com/bazelbuild/bazel/releases.atom,bazelbuild/bazel
 Tools,Sbt,DevOps,github_releases,https://github.com/sbt/sbt/releases.atom,sbt/sbt
-Tools,Gradle Profiler,DevOps,github_releases,https://github.com/gradle/gradle-profiler/releases.atom,gradle/gradle-profiler
 Tools,Spark,DevOps,github_releases,https://github.com/apache/spark/releases.atom,apache/spark
 Tools,Flink,DevOps,github_releases,https://github.com/apache/flink/releases.atom,apache/flink
 Tools,Git,DevOps,github_tags,https://github.com/git/git/tags.atom,git/git
@@ -270,7 +324,6 @@ Tools,ripgrep,DevOps,github_releases,https://github.com/BurntSushi/ripgrep/relea
 Tools,Bat,DevOps,github_releases,https://github.com/sharkdp/bat/releases.atom,sharkdp/bat
 Tools,Jq,DevOps,github_releases,https://github.com/jqlang/jq/releases.atom,jqlang/jq
 Tools,Yq,DevOps,github_releases,https://github.com/mikefarah/yq/releases.atom,mikefarah/yq
-Tools,Setup Bun,DevOps,github_releases,https://github.com/oven-sh/setup-bun/releases.atom,oven-sh/setup-bun
 Libraries,Vite,JavaScript,github_releases,https://github.com/vitejs/vite/releases.atom,vitejs/vite
 Libraries,Webpack,JavaScript,github_releases,https://github.com/webpack/webpack/releases.atom,webpack/webpack
 Libraries,Rollup,JavaScript,github_releases,https://github.com/rollup/rollup/releases.atom,rollup/rollup
@@ -301,7 +354,6 @@ Libraries,D3.js,JavaScript,github_releases,https://github.com/d3/d3/releases.ato
 Libraries,Chart.js,JavaScript,github_releases,https://github.com/chartjs/Chart.js/releases.atom,chartjs/Chart.js
 Libraries,Socket.IO,JavaScript,github_releases,https://github.com/socketio/socket.io/releases.atom,socketio/socket.io
 Libraries,GraphQL.js,JavaScript,github_releases,https://github.com/graphql/graphql-js/releases.atom,graphql/graphql-js
-Libraries,MCP TypeScript SDK,JavaScript,github_releases,https://github.com/modelcontextprotocol/typescript-sdk/releases.atom,modelcontextprotocol/typescript-sdk
 Libraries,NumPy,Python,github_releases,https://github.com/numpy/numpy/releases.atom,numpy/numpy
 Libraries,Pandas,Python,github_releases,https://github.com/pandas-dev/pandas/releases.atom,pandas-dev/pandas
 Libraries,Scipy,Python,github_releases,https://github.com/scipy/scipy/releases.atom,scipy/scipy
