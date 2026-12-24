@@ -155,19 +155,37 @@ function syndicate(items: Article[], url: URL) {
     headers: { 'Content-Type': 'application/' + (atom ? 'atom' : 'rss') + '+xml; charset=utf-8' },
   })
 }
+// Serve repeat GETs from this Cloudflare location's cache so they do not read D1.
+async function cached(
+  req: Request,
+  ctx: ExecutionContext,
+  seconds: number,
+  make: () => Promise<Response>,
+): Promise<Response> {
+  if (req.method !== 'GET') return make()
+  const cache = (caches as unknown as { default: Cache }).default
+  const hit = await cache.match(req)
+  if (hit) return hit
+  const res = await make()
+  res.headers.set('Cache-Control', 'public, max-age=' + seconds)
+  ctx.waitUntil(cache.put(req, res.clone()))
+  return res
+}
 export default {
-  async fetch(request: Request, { DB }: Env) {
+  async fetch(request: Request, { DB }: Env, ctx: ExecutionContext) {
     const url = new URL(request.url)
     switch (url.pathname) {
       case '/mcp':
         return mcp(request, DB)
       case '/api/sources':
-        return Response.json({ sources: await listSources(DB) })
+        return cached(request, ctx, 300, async () => Response.json({ sources: await listSources(DB) }))
       case '/api/articles':
-        return Response.json(await query(DB, url.searchParams))
+        return cached(request, ctx, 60, async () => Response.json(await query(DB, url.searchParams)))
       case '/rss.xml':
       case '/atom.xml':
-        return syndicate((await query(DB, new URLSearchParams())).articles, url)
+        return cached(request, ctx, 60, async () =>
+          syndicate((await query(DB, new URLSearchParams())).articles, url),
+        )
       default:
         return new Response('Not found', { status: 404 })
     }
