@@ -27,8 +27,8 @@ export function catalogue(path) {
     )
       continue
     if (
-      /openai\.com|simonwillison\.net|research\.google|huggingface\.co|googleblog\.com\/ai/i.test(url) ||
-      /^(OpenAI|Simon Willison|Google Research|Hugging Face)\b/i.test(name)
+      /openai\.com|research\.google|huggingface\.co|googleblog\.com\/ai/i.test(url) ||
+      /^(OpenAI|Google Research|Hugging Face)\b/i.test(name)
     )
       continue
     if (seen.has(url) && url) continue
