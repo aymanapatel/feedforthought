@@ -165,9 +165,10 @@ async function cached(
   if (req.method !== 'GET') return make()
   const cache = (caches as unknown as { default: Cache }).default
   const hit = await cache.match(req)
-  if (hit) return hit
-  const res = await make()
+  // On a hit, the zone's Browser Cache TTL replaces max-age (four hours by default), so set it again.
+  const res = hit ? new Response(hit.body, hit) : await make()
   res.headers.set('Cache-Control', 'public, max-age=' + seconds)
+  if (hit) return res
   ctx.waitUntil(cache.put(req, res.clone()))
   return res
 }

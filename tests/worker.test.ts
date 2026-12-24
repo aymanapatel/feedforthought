@@ -313,7 +313,11 @@ test('repeat reads come from the cache, failures and MCP calls do not', async (t
   } as D1Database
   const store = new Map<string, Response>()
   t.mock.method(caches, 'match', async (r: Request) => store.get(r.url)?.clone())
-  t.mock.method(caches, 'put', async (r: Request, res: Response) => void store.set(r.url, res))
+  t.mock.method(caches, 'put', async (r: Request, res: Response) => {
+    // Cloudflare rewrites the browser lifetime of what it returns from the cache.
+    res.headers.set('Cache-Control', 'public, max-age=14400')
+    store.set(r.url, res)
+  })
   const pending: Promise<unknown>[] = []
   const wait = { waitUntil: (p: Promise<unknown>) => pending.push(p) } as unknown as ExecutionContext
   const get = async (path: string, DB = counted, init?: RequestInit) => {
@@ -332,7 +336,9 @@ test('repeat reads come from the cache, failures and MCP calls do not', async (t
     const first = await get(path)
     assert.equal(first.headers.get('cache-control'), 'public, max-age=' + seconds)
     const body = await first.text()
-    assert.equal(await (await get(path)).text(), body)
+    const second = await get(path)
+    assert.equal(second.headers.get('cache-control'), 'public, max-age=' + seconds)
+    assert.equal(await second.text(), body)
     assert.equal(reads, before + 1, path)
   }
   const size = store.size
