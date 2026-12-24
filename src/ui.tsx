@@ -15,6 +15,7 @@ import {
   Radio,
   Rss,
   Search,
+  Share2,
   ShieldCheck,
   Sun,
   Tags,
@@ -338,6 +339,36 @@ export function SourceLine({ a }: { a: Article }) {
     </div>
   )
 }
+function Share({ a }: { a: Article }) {
+  const [note, setNote] = useState('')
+  async function share() {
+    try {
+      if (navigator.share) await navigator.share({ title: a.title, url: a.url })
+      else {
+        await navigator.clipboard.writeText(a.url)
+        setNote('Link copied')
+      }
+    } catch (e) {
+      // Closing the share sheet is not a failure.
+      if ((e as Error).name !== 'AbortError') setNote('Couldn’t share')
+    }
+  }
+  useEffect(() => {
+    if (!note) return
+    const timer = setTimeout(() => setNote(''), 2500)
+    return () => clearTimeout(timer)
+  }, [note])
+  return (
+    <>
+      <span className="share-note" role="status">
+        {note}
+      </span>
+      <button className="square share" aria-label="Share story" title="Share story" onClick={share}>
+        <Share2 size={19} />
+      </button>
+    </>
+  )
+}
 export function StoryDialog({ a, close, save }: { a: Article; close: () => void; save: ReactNode }) {
   return (
     <Modal close={close} label="Article details">
@@ -364,6 +395,7 @@ export function StoryDialog({ a, close, save }: { a: Article; close: () => void;
         <a href={a.url} className="primary" target="_blank" rel="noreferrer">
           Read original <ExternalLink size={15} />
         </a>
+        <Share a={a} />
         {save}
       </div>
     </Modal>
