@@ -330,6 +330,7 @@ export function SourceLine({ a }: { a: Article }) {
       </Link>
       <span>·</span>
       <time title={new Date(a.publishedAt).toLocaleString()}>{ago(a.publishedAt)}</time>
+      {a.promotional && <span title="Based on an automated headline check">Likely promotional</span>}
       {a.relatedCount > 0 && (
         <Link to={'/cluster/' + a.clusterId}>
           <Layers size={13} />+{a.relatedCount} related

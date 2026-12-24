@@ -156,15 +156,26 @@ export async function query(db: D1Database, params: URLSearchParams) {
   const { results } = await db
     .prepare(sql)
     .bind(...args)
-    .all<Omit<Article, 'topics'> & { topics: string; aiSummary: string | null; summaryRetryAt: number }>()
-  const articles = results.slice(0, limit).map(({ aiSummary, summaryRetryAt, ...a }): Article => ({
-    ...a,
-    summary: aiSummary || a.summary,
-    summarySource: aiSummary ? 'openrouter' : 'publisher',
-    topics: JSON.parse(a.topics) as string[],
-    release: !!a.release,
-    security: !!a.security,
-    importanceScore: a.importanceScore + Math.min(a.relatedCount, 5) * 10,
-  }))
+    .all<
+      Omit<Article, 'topics'> & {
+        topics: string
+        aiSummary: string | null
+        summaryRetryAt: number
+        promotionProbability: number | null
+        promotionRetryAt: number
+      }
+    >()
+  const articles = results
+    .slice(0, limit)
+    .map(({ aiSummary, summaryRetryAt, promotionProbability, promotionRetryAt, ...a }): Article => ({
+      promotional: promotionProbability == null ? null : promotionProbability >= 0.9,
+      ...a,
+      summary: aiSummary || a.summary,
+      summarySource: aiSummary ? 'openrouter' : 'publisher',
+      topics: JSON.parse(a.topics) as string[],
+      release: !!a.release,
+      security: !!a.security,
+      importanceScore: a.importanceScore + Math.min(a.relatedCount, 5) * 10,
+    }))
   return { articles, hasMore: results.length > limit }
 }

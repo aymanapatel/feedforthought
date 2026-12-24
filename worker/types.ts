@@ -21,6 +21,7 @@ export interface Article {
   domain: string
   url: string
   title: string
+  promotional?: boolean | null
   summary: string
   summarySource?: 'openrouter' | 'publisher'
   author: string

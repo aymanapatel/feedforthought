@@ -1,3 +1,4 @@
+import { classifyHeadlines } from './promotions.ts'
 import { listSources, query, poll } from './db.ts'
 import { SUMMARY_CRON, summarize } from './summaries.ts'
 import type { Env, Article } from './types.ts'
@@ -176,6 +177,9 @@ export default {
     if (event.cron === SUMMARY_CRON) {
       const count = await summarize(env)
       console.log('Stories summarized:', count)
-    } else await poll(env.DB)
+    } else {
+      await poll(env.DB)
+      await classifyHeadlines(env)
+    }
   },
 }
