@@ -1,13 +1,23 @@
 import type { Article, Source } from './types.ts'
 import { download, normalize } from './feeds.ts'
 
+const columns =
+  'id,sourceSlug,sourceName,domain,url,title,summary,author,primaryTopic,topics,releaseProject,releaseVersion,release,clusterId,importanceScore,publishedAt,category,security,severity,discussionUrl,points,commentCount'.split(
+    ',',
+  )
 export async function poll(db: D1Database, now = Date.now()) {
   const due = await db
-    .prepare('SELECT * FROM sources WHERE nextPoll<=? ORDER BY nextPoll LIMIT 3')
+    .prepare('SELECT * FROM sources WHERE nextPoll<=? ORDER BY nextPoll LIMIT 6')
     .bind(now)
     .all<Source>()
   const statements: D1PreparedStatement[] = []
   const batch = due.results.filter((s, i) => i === 0 || (s.type !== 'kev' && due.results[0].type !== 'kev'))
+  if (!batch.length) return
+  // Claim the feeds first. If this run is cut short, the next one moves on instead of repeating it.
+  await db
+    .prepare('UPDATE sources SET nextPoll=? WHERE slug IN (' + batch.map(() => '?') + ')')
+    .bind(now + 15 * 60000, ...batch.map((s) => s.slug))
+    .run()
   const byUrl = new Map<string, string>()
   await Promise.all(
     batch.map(async (s) => {
@@ -25,6 +35,7 @@ export async function poll(db: D1Database, now = Date.now()) {
             )
             .bind(...articles.map((a) => a.id), ...articles.map((a) => a.url))
             .all<Article>()
+          const fresh: object[] = []
           for (const a of articles) {
             if (known.results.some((k) => k.id === a.id)) {
               if (a.discussionUrl) {
@@ -44,24 +55,21 @@ export async function poll(db: D1Database, now = Date.now()) {
             row.clusterId =
               known.results.find((k) => k.url === a.url)?.clusterId || byUrl.get(a.url) || a.clusterId
             byUrl.set(a.url, row.clusterId)
+            fresh.push({ ...row, topics: JSON.stringify(row.topics) })
+          }
+          // One statement per feed. D1 limits how many a single run may execute.
+          if (fresh.length)
             statements.push(
               db
                 .prepare(
                   'INSERT OR IGNORE INTO articles (' +
-                    Object.keys(row) +
-                    ') VALUES (' +
-                    Object.keys(row)
-                      .map(() => '?')
-                      .join(',') +
-                    ')',
+                    columns +
+                    ') SELECT ' +
+                    columns.map((k) => "value->>'$." + k + "'") +
+                    ' FROM json_each(?)',
                 )
-                .bind(
-                  ...Object.values(row).map((v) =>
-                    Array.isArray(v) ? JSON.stringify(v) : typeof v === 'boolean' ? Number(v) : v,
-                  ),
-                ),
+                .bind(JSON.stringify(fresh)),
             )
-          }
         }
         const time = new Date(now).toISOString()
         const minutes = s.type === 'github' ? 105 : s.type === 'kev' ? 180 : 15
