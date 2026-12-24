@@ -22,14 +22,15 @@ import {
   Link,
   Menu,
   SourceLine,
-  SearchDialog,
   StoryDialog,
   Logo,
   ago,
   nav,
   communities,
   Discussion,
+  useAppearance,
 } from './ui'
+import { CommandPalette } from './CommandPalette'
 import { projectsFor, companionsFor, type Project } from './companions'
 import { McpGuide } from './McpGuide'
 import './style.css'
@@ -353,12 +354,16 @@ function Feed({
     limit: '24',
   })
   if (view === 'project') {
-    if (project?.coverage && !project.url) query.set('q', project.coverage)
+    if (project?.coverage && !project.url) query.set('q', '"' + project.coverage + '"')
     else query.set('sourceSlug', id)
   }
   if (view === 'cluster') query.set('clusterId', id)
   if (community) query.set('sourceSlug', community.slug)
   if (view === 'search') query.set('q', search)
+  if (view === 'topic') {
+    query.set('view', 'latest')
+    query.set('topic', id)
+  }
   if (filter && !home) query.set('category', filter)
   if (home && filter && !['Community', 'Security', 'Releases'].includes(filter)) {
     query.set('view', 'latest')
@@ -370,6 +375,7 @@ function Feed({
     (
       {
         cluster: 'Story coverage',
+        topic: id,
         project: project?.name || id,
         search: 'Results for “' + search + '”',
         saved: 'Saved articles',
@@ -514,13 +520,21 @@ function Feed({
     </div>
   )
 }
+function segment(value = '') {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    return value
+  }
+}
 function App() {
+  const appearance = useAppearance()
   const [path, change] = useState(location.pathname + location.search)
   const [sources, setSources] = useState<Source[]>([])
   const [saved, setSaved] = useState<Article[]>(() => JSON.parse(localStorage.saved || '[]'))
   const [story, open] = useState<Article | null>(null),
     [search, showSearch] = useState(false)
-  const [, part, id] = path.split('?')[0].split('/')
+  const [, part, id] = path.split('?')[0].split('/').map(segment)
   const view = part || 'latest'
   useEffect(() => {
     const sync = () => {
@@ -532,6 +546,15 @@ function App() {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
         open(null)
+        showSearch((shown) => !shown)
+      } else if (
+        e.key === '/' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !(e.target as Element).closest?.('input, select, textarea, dialog, [contenteditable]')
+      ) {
+        e.preventDefault()
         showSearch(true)
       }
     }
@@ -567,7 +590,7 @@ function App() {
   return (
     <div className="shell">
       <IllustrationLibrary />
-      <Header view={view} sources={sources} onSearch={() => showSearch(true)} />
+      <Header appearance={appearance} view={view} sources={sources} onSearch={() => showSearch(true)} />
       {view === 'projects' || view === 'sources' ? (
         <Directory key={view} projects={view === 'projects'} sources={sources} />
       ) : view === 'mcp-info' ? (
@@ -576,7 +599,18 @@ function App() {
         <Feed key={path} view={view} id={id} sources={sources} saved={saved} open={open} save={save} />
       )}
       <Footer />
-      {search && <SearchDialog close={() => showSearch(false)} />}
+      <button className="search-fab" aria-label="Open search and commands" onClick={() => showSearch(true)}>
+        <Search size={23} />
+      </button>
+      {search && (
+        <CommandPalette
+          close={() => showSearch(false)}
+          sources={sources}
+          saved={saved}
+          openStory={open}
+          appearance={appearance}
+        />
+      )}
       {story && <StoryDialog a={story} close={() => open(null)} save={save(story)} />}
     </div>
   )

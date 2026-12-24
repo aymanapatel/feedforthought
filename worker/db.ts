@@ -134,11 +134,12 @@ export async function query(db: D1Database, params: URLSearchParams) {
     where.push('EXISTS(SELECT 1 FROM json_each(topics) WHERE value=? COLLATE NOCASE)')
     args.push(get('topic'))
   }
-  if (get('q')) {
+  // Every word has to appear, in any order. Quotes keep a phrase together.
+  for (const match of (get('q').match(/"[^"]+"|[^\s"]+/g) || []).slice(0, 6)) {
     where.push(
       "instr(lower(title||' '||sourceName||' '||topics||' '||summary||' '||coalesce(aiSummary,'')),lower(?))>0",
     )
-    args.push(get('q'))
+    args.push(match.replaceAll('"', ''))
   }
   const ranked = view === 'brief' || get('sort') === 'top'
   const count = '(SELECT COUNT(*)-1 FROM articles b WHERE b.clusterId=a.clusterId)'

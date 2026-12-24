@@ -80,10 +80,10 @@ export function Link({
     </a>
   )
 }
-export function Logo({ slug }: { slug: string }) {
+export function Logo({ slug, lazy }: { slug: string; lazy?: boolean }) {
   const img = markFor(slug)
   return img ? (
-    <img alt="" className="mark" src={'/marks/' + img + '.svg'} />
+    <img alt="" className="mark" loading={lazy ? 'lazy' : undefined} src={'/marks/' + img + '.svg'} />
   ) : (
     <span className="mark fallback">{slug[0].toUpperCase()}</span>
   )
@@ -129,16 +129,8 @@ export function Menu({
     </details>
   )
 }
-export function Header({
-  view,
-  sources,
-  onSearch,
-}: {
-  view: string
-  sources: Source[]
-  onSearch: () => void
-}) {
-  const [edition, setEdition] = useState(
+export function useAppearance() {
+  const [edition, setEdition] = useState<(typeof editions)[number][0]>(
       () => editions.find(([name]) => name === localStorage.edition)?.[0] ?? 'Newspaper',
     ),
     [dark, setDark] = useState(localStorage.dark === 'true')
@@ -147,6 +139,20 @@ export function Header({
     document.documentElement.classList.toggle('dark', dark)
     localStorage.dark = dark
   }, [dark, edition])
+  return { edition, setEdition, dark, setDark }
+}
+export type Appearance = ReturnType<typeof useAppearance>
+export function Header({
+  view,
+  sources,
+  onSearch,
+  appearance: { edition, setEdition, dark, setDark },
+}: {
+  appearance: Appearance
+  view: string
+  sources: Source[]
+  onSearch: () => void
+}) {
   const Icon = editions.find(([k]) => k === edition)?.[1] || Monitor
   return (
     <>
@@ -227,7 +233,7 @@ export function Header({
         <button className="search" aria-label="Search" onClick={onSearch}>
           <Search size={17} />
           <span>Search</span>
-          <kbd>⌘ K</kbd>
+          <kbd>{/Mac|iP(hone|ad)/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>
         </button>
       </nav>
     </>
@@ -256,45 +262,6 @@ export function Modal({ children, close, label }: { children: ReactNode; close: 
         {children}
       </section>
     </dialog>
-  )
-}
-export function SearchDialog({ close }: { close: () => void }) {
-  const [value, setValue] = useState('')
-  function go(q: string) {
-    if (q.trim()) {
-      close()
-      navigate('/search?q=' + encodeURIComponent(q.trim()))
-    }
-  }
-  return (
-    <Modal close={close} label="Search news">
-      <h2>Search the archive</h2>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          go(value)
-        }}
-      >
-        <Search size={20} />
-        <input
-          aria-label="Search the archive"
-          autoFocus
-          placeholder="Topic, project, source or CVE…"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-        />
-        <button className="primary" disabled={!value.trim()}>
-          Search
-        </button>
-      </form>
-      <div className="suggestions">
-        {['Java', 'Rust', 'Kubernetes', 'PostgreSQL', 'TypeScript'].map((t) => (
-          <button key={t} onClick={() => go(t)}>
-            {t}
-          </button>
-        ))}
-      </div>
-    </Modal>
   )
 }
 export const communities = [
