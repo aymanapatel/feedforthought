@@ -294,3 +294,52 @@ test('summary cron backfills, caches, checks IDs and retries incomplete batches 
   assert.equal(calls.length, 4)
   assert(!calls[3].stories.some((a: any) => a.id === 'id0'))
 })
+
+test('headline decisions send only titles, cache scores and retry failed checks', async (t) => {
+  const { db, raw } = database()
+  const { classifyHeadlines } = await import('../worker/promotions.ts')
+  const now = Date.now()
+  raw.exec(
+    "INSERT INTO sources(slug,name,category,ecosystem,type,url,repo) VALUES('x','x','News','Java','rss','https://example.org','')",
+  )
+  const insert = raw.prepare(`INSERT INTO articles
+    (id,sourceSlug,sourceName,domain,url,title,summary,author,primaryTopic,topics,release,clusterId,importanceScore,publishedAt,category,security)
+    VALUES(?,'x','Example','example.org','https://example.org/',?,'Private excerpt','Author','Java','[]',0,'story',60,?,'News',0)`)
+  const titles = ['Buy now', 'Java 25', 'Free trial', 'A new release']
+  titles.forEach((title, i) => insert.run(String(i), title, new Date(now - i * 1000).toISOString()))
+  const env = { DB: db, OPENROUTER_API_KEY: 'test-only' }
+  const calls: any[] = []
+  t.mock.method(globalThis, 'fetch', async (url: string, options: RequestInit) => {
+    const body = JSON.parse(String(options.body))
+    calls.push({ url, body })
+    const title = body.state.headline
+    if (title === titles[3] && calls.length <= 4) return new Response('', { status: 429 })
+    const scores = [0.9, 0.89, calls.length <= 4 ? 1.5 : 1, 0]
+    const noul = scores[titles.indexOf(title)]
+    return Response.json({ answers: { promotional: { type: 'noul', noul } } })
+  })
+  await classifyHeadlines({ DB: db }, now)
+  assert.equal(calls.length, 0)
+  await Promise.all([classifyHeadlines(env, now), classifyHeadlines(env, now)])
+  assert.equal(calls.length, 4)
+  assert.equal(calls[0].url, 'https://openrouter.ai/api/v1/decisions')
+  assert.equal(calls[0].body.model, '~typesafe/jev-latest')
+  assert.equal(calls[0].body.questions.promotional.type, 'noul')
+  assert.deepEqual(calls.map(({ body }) => body.state.headline).sort(), [...titles].sort())
+  for (const { body } of calls) assert.deepEqual(Object.keys(body.state), ['headline'])
+  const read = async () => (await query(db, new URLSearchParams())).articles
+  const articles = await read()
+  assert.doesNotMatch(JSON.stringify(articles), /promotionRetryAt|promotionProbability/)
+  assert.deepEqual(
+    articles.map((a) => a.promotional),
+    [true, false, null, null],
+  )
+  await classifyHeadlines(env, now + 60_000)
+  assert.equal(calls.length, 4)
+  await classifyHeadlines(env, now + 30 * 60_000)
+  assert.equal(calls.length, 6)
+  assert.deepEqual(
+    (await read()).map((a) => a.promotional),
+    [true, false, true, false],
+  )
+})

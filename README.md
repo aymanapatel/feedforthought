@@ -29,6 +29,12 @@ The half-hourly job submits at most 16 items to `openrouter/free` in a single ca
 
 The API returns the selected text as `summary` and labels its origin with `summarySource` (`publisher` or `openrouter`). Cached summaries are shared by the reader, syndication feeds and MCP. Story details credit generated text. The local SVG illustration library combines project marks with engraved computers, disks and chips; `node scripts/marks.mjs` rebuilds the mark catalogue from Simple Icons.
 
+## Promotional headlines
+
+Apply the D1 migrations before deploying. With `OPENROUTER_API_KEY` configured, the minute job also makes up to four **paid** [Jev decisions](https://openrouter.ai/~typesafe/jev-latest) per run. Each request sends one headline in `state.headline` and a fixed [yes/no question](https://openrouter.ai/docs/cookbook/evaluate-and-optimize/jev-classification). Billing is based on input tokens, including the question.
+
+The worker caches each probability in D1. The API returns `promotional: null` while pending. At 0.90 or above it returns `true` and the byline shows “Likely promotional”. Lower scores return `false`. The threshold is an initial editorial choice. Articles retain their visibility and ranking. The worker checks new and existing articles within the 90-day window and retries failed checks after 30 minutes.
+
 ## Source catalogue
 
 The original attachment was unavailable during development. [data/sources.csv](data/sources.csv) is an independently assembled fallback of 309 feeds. Put **JVM Wire expanded sources.csv** at the repository root or under `data/` to give it priority. The expected UTF-8 header is:
