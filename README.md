@@ -74,6 +74,10 @@ Page requests use D1 only for content. Each Cloudflare location caches article r
 - The footer’s **MCP** link opens `/mcp-info` with client-specific setup instructions. Copy the server URL from the guide into your client; no API key is required.
 - `/mcp` is a stateless Streamable HTTP JSON-RPC POST endpoint. Tools: `get_latest_news`, `search_news` (query), `get_story_cluster` (clusterId), `get_release_radar` (optional category), `list_sources`, `get_security_advisories`. Resources: `news://brief/today` and `news://releases/latest`.
 
+## Installed app
+
+The site can be installed from the browser. `public/sw.js` keeps the app shell available offline, along with saved articles, which are stored as excerpts. The news itself always comes from the network.
+
 ## Checks
 
 `npm test` uses isolated SQLite and mock feed responses. `npm run check:deploy` typechecks and bundles the frontend and Worker without publishing. For the browser smoke test, start the local fallback preview, run `npx playwright install chromium` once, then `npm run test:browser`. Alternatively set `CHROME_BIN` to an installed Chromium executable.
