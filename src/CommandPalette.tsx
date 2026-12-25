@@ -56,7 +56,7 @@ const pages: (Entry & { icon: ReactNode })[] = [
     kind: 'page' as const,
     label,
     path: key === 'latest' ? '/' : '/' + key,
-    meta: { security: 'cve advisories', brief: 'today summary', sources: 'health feeds' }[key as string],
+    meta: { security: 'cve advisories', today: 'brief summary', sources: 'health feeds' }[key as string],
     icon: <Icon size={18} />,
   })),
   {

@@ -103,9 +103,73 @@ export const listSources = (db: D1Database) =>
     )
     .all<Source>()
     .then((r) => r.results)
+// Match headings before pagination so older imports and newly polled stories use the same rules.
+const readingSections = new Map([
+  [
+    'deep-dives',
+    [
+      'deep dive',
+      'deep-dive',
+      'in depth',
+      'in-depth',
+      'internals',
+      'benchmark',
+      'walkthrough',
+      'case study',
+      'anatomy of',
+      'dissecting',
+      'performance analysis',
+    ],
+  ],
+  [
+    'postmortems',
+    [
+      'postmortem',
+      'post-mortem',
+      'post mortem',
+      'incident report',
+      'incident review',
+      'incident analysis',
+      'outage',
+      'root cause analysis',
+      'service disruption',
+    ],
+  ],
+  [
+    'under-the-hood',
+    [
+      'under the hood',
+      'under-the-hood',
+      'internals',
+      'how we built',
+      'how we scaled',
+      'how we designed',
+      'behind the scenes',
+      'architecture of',
+      'how it works',
+      'inside the',
+      'implementation of',
+    ],
+  ],
+  [
+    'evergreen',
+    [
+      'fundamentals',
+      'a guide to',
+      'practical guide',
+      'introduction to',
+      'from scratch',
+      'first principles',
+      'patterns for',
+      'best practices',
+      'beginner’s guide',
+    ],
+  ],
+])
+
 export async function query(db: D1Database, params: URLSearchParams) {
   const get = (k: string) => params.get(k)?.slice(0, 120) || ''
-  const view = get('view'),
+  const view = get('view') === 'today' ? 'brief' : get('view'),
     limit = Math.min(50, Math.max(1, parseInt(get('limit')) || 20))
   const offset = Math.min(5000, Math.max(0, parseInt(get('offset')) || 0))
   const args: (string | number)[] = []
@@ -114,7 +178,12 @@ export async function query(db: D1Database, params: URLSearchParams) {
   args.push(new Date(now - (view === 'brief' ? 1 : 90) * 86400000).toISOString())
   if (view === 'releases') where.push('release=1')
   if (view === 'security') where.push('security=1')
-  if (view === 'news') where.push("release=0 AND security=0 AND category<>'Community'")
+  const phrases = readingSections.get(view)
+  if (phrases) {
+    where.push('(' + phrases.map(() => 'instr(lower(title), ?) > 0').join(' OR ') + ')')
+    args.push(...phrases)
+  }
+  if (view === 'news' || phrases) where.push("release=0 AND security=0 AND category<>'Community'")
   if (view === 'radar')
     where.push("release=1 AND releaseVersion GLOB '*[0-9].[0-9]*' AND releaseVersion NOT GLOB '*[^v.0-9]*'")
   if (view === 'community') where.push("category='Community'")
