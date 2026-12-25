@@ -553,6 +553,7 @@ function segment(value = '') {
     return value
   }
 }
+const InterviewPreparation = lazy(() => import('./InterviewPreparation'))
 const AiReading = lazy(() => import('./AiReading'))
 
 function App() {
@@ -621,6 +622,10 @@ function App() {
       <Header appearance={appearance} view={view} sources={sources} onSearch={() => showSearch(true)} />
       {view === 'projects' || view === 'sources' ? (
         <Directory key={view} projects={view === 'projects'} sources={sources} />
+      ) : view === 'interview-preparation' ? (
+        <Suspense fallback={<p role="status">Loading interview preparation…</p>}>
+          <InterviewPreparation />
+        </Suspense>
       ) : view === 'ai' ? (
         <Suspense fallback={<p role="status">Loading AI Journal…</p>}>
           <AiReading />
@@ -631,9 +636,11 @@ function App() {
         <Feed key={path} view={view} id={id} sources={sources} saved={saved} open={open} save={save} />
       )}
       <Footer />
-      <button className="search-fab" aria-label="Open search and commands" onClick={() => showSearch(true)}>
-        <Search size={23} />
-      </button>
+      {view !== 'interview-preparation' && (
+        <button className="search-fab" aria-label="Open search and commands" onClick={() => showSearch(true)}>
+          <Search size={23} />
+        </button>
+      )}
       {search && (
         <CommandPalette
           close={() => showSearch(false)}

@@ -1,0 +1,204 @@
+.prep {
+  max-width: 1160px;
+  margin: 36px auto 64px;
+  font-size: 16px;
+}
+.prep-heading,
+.prep-caption,
+.prep-actions,
+.prep-list h2,
+.prep-problems a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.prep-heading {
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 20px;
+}
+.prep h1 {
+  font-size: clamp(36px, 4.4vw, 64px);
+  letter-spacing: -0.045em;
+}
+.prep-heading p {
+  margin-top: 7px;
+}
+.prep-heading p,
+.prep-progress,
+.prep-card a,
+.prep-list span,
+.prep-problems span,
+.prep-problems a:last-child {
+  color: var(--soft);
+  font-size: 14px;
+}
+.prep-progress progress {
+  display: block;
+  height: 8px;
+  accent-color: var(--red);
+  width: 200px;
+  margin-top: 6px;
+}
+.prep-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  margin: 20px 0 30px;
+}
+.prep-filters label,
+.prep-filters select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  min-width: 0;
+  background: var(--paper);
+}
+.prep-filters input {
+  width: 100%;
+  min-width: 0;
+}
+.prep-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(295px, 1fr);
+  gap: var(--gap);
+}
+.prep-card {
+  scroll-margin-top: 68px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  padding: clamp(18px, 3vw, 40px);
+}
+.prep-caption {
+  font: 14px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.prep-caption strong {
+  color: var(--red);
+}
+.prep-card h2 {
+  font-size: clamp(28px, 3vw, 46px);
+  text-wrap: balance;
+  line-height: 1.1;
+  margin: 22px 0 14px;
+}
+.prep-card p {
+  font-size: 18px;
+}
+.prep-card a {
+  margin: 16px 0 24px;
+  overflow-wrap: anywhere;
+}
+.prep a:hover {
+  text-decoration: underline;
+}
+.prep-card details {
+  background: var(--ghost);
+  padding: 10px 16px;
+}
+.prep-card summary {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.prep-card details[open] svg {
+  transform: rotate(180deg);
+}
+.prep-card ul {
+  padding-left: 20px;
+}
+.prep-card li {
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.prep-card details p {
+  margin: 5px 0 10px;
+  font-size: 16px;
+}
+.prep-actions {
+  margin-top: 24px;
+}
+.prep-actions .primary {
+  padding: 12px 18px;
+}
+.prep-actions button[aria-pressed='true'] {
+  color: var(--red);
+}
+.prep-list h2,
+.prep-problems h2 {
+  font-size: 27px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.prep-list > div {
+  max-height: 76vh;
+  overflow: auto;
+}
+.prep-list button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 550;
+  line-height: 1.4;
+}
+.prep-list button[aria-current] {
+  background: var(--ghost);
+  box-shadow: inset 3px 0 var(--red);
+}
+.prep-list button:focus-visible {
+  outline-offset: -3px;
+}
+.prep-list button span,
+.prep-problems span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+.prep-list button span {
+  margin-bottom: 6px;
+}
+.prep-problems {
+  margin: 32px 0;
+}
+.prep-problems a {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.prep-problems span {
+  text-transform: capitalize;
+}
+.prep-problems a:last-child {
+  justify-content: flex-start;
+  border: none;
+}
+@media (max-width: 820px) {
+  .prep-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prep-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .prep-filters label,
+  .prep-filters button {
+    grid-column: 1 / -1;
+  }
+  .prep-filters select {
+    padding: 10px 6px;
+  }
+  .prep {
+    margin-top: 24px;
+  }
+  .prep-progress,
+  .prep-progress progress {
+    width: 100%;
+  }
+  .prep-list {
+    padding-bottom: 36px;
+  }
+}
