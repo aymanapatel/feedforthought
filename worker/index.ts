@@ -1,3 +1,4 @@
+import { aiReadings } from './ai.ts'
 import { listSources, query, poll } from './db.ts'
 import { SUMMARY_CRON, summarize } from './summaries.ts'
 import type { Env, Article } from './types.ts'
@@ -178,6 +179,10 @@ export default {
     switch (url.pathname) {
       case '/mcp':
         return mcp(request, DB)
+      case '/api/ai':
+        return cached(request, ctx, 3600, aiReadings).catch(() =>
+          Response.json({ error: 'Reading list unavailable' }, { status: 502 }),
+        )
       case '/api/sources':
         return cached(request, ctx, 300, async () => Response.json({ sources: await listSources(DB) }))
       case '/api/articles':

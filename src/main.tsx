@@ -32,6 +32,7 @@ import {
 } from './ui'
 import { CommandPalette } from './CommandPalette'
 import { projectsFor, companionsFor, type Project } from './companions'
+import { AiReading } from './AiReading'
 import { McpGuide } from './McpGuide'
 import './style.css'
 
@@ -593,6 +594,8 @@ function App() {
       <Header appearance={appearance} view={view} sources={sources} onSearch={() => showSearch(true)} />
       {view === 'projects' || view === 'sources' ? (
         <Directory key={view} projects={view === 'projects'} sources={sources} />
+      ) : view === 'ai' ? (
+        <AiReading />
       ) : view === 'mcp-info' ? (
         <McpGuide />
       ) : (

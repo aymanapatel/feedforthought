@@ -1,0 +1,119 @@
+.ai-reading {
+  margin: 28px auto 60px;
+  max-width: 1100px;
+}
+.ai-cover {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background: #202044;
+  color: #faf8ff;
+  padding: clamp(28px, 5vw, 62px) 5%;
+}
+.ai-cover h1 {
+  font: 520 clamp(38px, 6vw, 78px)/1.1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.ai-cover a {
+  margin-top: 14px;
+  color: #d3cfff;
+}
+.ai-cover a:hover,
+.ai-reading p button {
+  text-decoration: underline;
+}
+.ai-orbits {
+  position: absolute;
+  z-index: -1;
+  width: 46%;
+  aspect-ratio: 1;
+  top: 50%;
+  right: -3%;
+  transform: translateY(-50%);
+}
+.ai-orbits span {
+  position: absolute;
+  inset: 30% 0;
+  border-radius: 50%;
+  border: 1px solid #bcb3ff;
+}
+.ai-orbits span:nth-child(3n) {
+  border-color: #9ae9d9;
+}
+.ai-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+}
+.ai-topics button {
+  border: 1px solid var(--line);
+  padding: 6px 15px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+.ai-topics button[aria-pressed='true'],
+.ai-topics button:hover {
+  background: #5244ab;
+  color: white;
+  border-color: #5244ab;
+}
+.ai-reading p {
+  margin: 32px 0;
+}
+.ai-reading ul {
+  padding: 0;
+  list-style: none;
+}
+.ai-reading li {
+  border-top: 1px solid var(--line);
+}
+.ai-reading li a {
+  display: grid;
+  grid-template-columns: 13% 1fr auto auto;
+  gap: 20px;
+  padding: 24px 8px;
+}
+.ai-reading li a:hover {
+  color: var(--ink);
+  background: var(--ghost);
+}
+.ai-reading li a:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.ai-reading h2 {
+  font-size: clamp(22px, 2.35vw, 30px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.ai-reading small,
+.ai-topic,
+.ai-date {
+  font: 13px var(--mono);
+  color: var(--soft);
+}
+.ai-reading small {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .ai-reading li a {
+    grid-template-columns: 1fr auto auto;
+    padding: 18px 0;
+    gap: 10px;
+  }
+  .ai-reading li div {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .ai-orbits {
+    right: -20%;
+    opacity: 0.55;
+  }
+  .ai-topics button {
+    padding: 5px 10px;
+  }
+}

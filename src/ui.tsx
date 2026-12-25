@@ -21,6 +21,7 @@ import {
   Terminal,
   BookOpen,
   Boxes,
+  Orbit,
   X,
   ArrowUpRight,
 } from 'lucide-react'
@@ -28,6 +29,7 @@ import type { Article, Source } from '../worker/types'
 export const nav = [
   ['latest', 'Latest', Newspaper],
   ['releases', 'Releases', Tags],
+  ['ai', 'AI', Orbit],
   ['projects', 'Projects', Boxes],
   ['brief', 'Today’s brief', FileText],
   ['security', 'Security', ShieldCheck],

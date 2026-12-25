@@ -366,3 +366,38 @@ test('repeat reads come from the cache, failures and MCP calls do not', async (t
   assert.equal(reads, before + 2)
   assert.equal(store.size, size)
 })
+
+test('AI reading list resolves links independently of D1 and retries unavailable sources', async (t) => {
+  const request = new Request('https://example.org/api/ai')
+  const link = (href: string, topic: string) => `<a class="article-list-item" href="${href}">
+    <span class="article-list-date">Dec 17, 2026</span>
+    <span class="article-list-category">${topic}</span>
+    <span class="article-list-title">Agents &amp; tools</span></a>`
+  const page =
+    link('/blogs/tools', 'Agents') +
+    link('javascript:alert(1)', 'RAG') +
+    link('/journal', 'Personal') +
+    link('https://example.com/evals', 'Evals')
+  const responses = [
+    new Response('unavailable', { status: 503 }),
+    new Response('<html/>'),
+    new Response(page),
+  ]
+  t.mock.method(globalThis, 'fetch', async () => responses.shift()!)
+  const read = () => worker.fetch(request, { DB: {} as D1Database }, ctx)
+  assert.equal((await read()).status, 502)
+  assert.equal((await read()).status, 502)
+  const result = await read()
+  assert.equal(result.headers.get('Cache-Control'), 'public, max-age=3600')
+  assert.deepEqual(await result.json(), {
+    items: [
+      {
+        title: 'Agents & tools',
+        topic: 'Agents',
+        date: 'Dec 17, 2026',
+        url: 'https://antaripasaha.com/blogs/tools',
+      },
+      { title: 'Agents & tools', topic: 'Evals', date: 'Dec 17, 2026', url: 'https://example.com/evals' },
+    ],
+  })
+})
