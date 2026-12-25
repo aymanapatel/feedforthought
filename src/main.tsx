@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
@@ -32,7 +32,6 @@ import {
 } from './ui'
 import { CommandPalette } from './CommandPalette'
 import { projectsFor, companionsFor, type Project } from './companions'
-import { AiReading } from './AiReading'
 import { McpGuide } from './McpGuide'
 import './style.css'
 
@@ -528,6 +527,8 @@ function segment(value = '') {
     return value
   }
 }
+const AiReading = lazy(() => import('./AiReading'))
+
 function App() {
   const appearance = useAppearance()
   const [path, change] = useState(location.pathname + location.search)
@@ -595,7 +596,9 @@ function App() {
       {view === 'projects' || view === 'sources' ? (
         <Directory key={view} projects={view === 'projects'} sources={sources} />
       ) : view === 'ai' ? (
-        <AiReading />
+        <Suspense fallback={<p role="status">Loading AI Journal…</p>}>
+          <AiReading />
+        </Suspense>
       ) : view === 'mcp-info' ? (
         <McpGuide />
       ) : (

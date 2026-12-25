@@ -1,3 +1,4 @@
+import { aiSources } from '../data/aiSources.ts'
 import { aiReadings } from './ai.ts'
 import { listSources, query, poll } from './db.ts'
 import { SUMMARY_CRON, summarize } from './summaries.ts'
@@ -179,10 +180,14 @@ export default {
     switch (url.pathname) {
       case '/mcp':
         return mcp(request, DB)
-      case '/api/ai':
-        return cached(request, ctx, 3600, aiReadings).catch(() =>
+      case '/api/ai': {
+        const id = url.searchParams.get('source') ?? 'antaripa'
+        const source = aiSources.find((blog) => blog.id === id)
+        if (!source) return Response.json({ error: 'Unknown AI source' }, { status: 404 })
+        return cached(request, ctx, 3600, () => aiReadings(source)).catch(() =>
           Response.json({ error: 'Reading list unavailable' }, { status: 502 }),
         )
+      }
       case '/api/sources':
         return cached(request, ctx, 300, async () => Response.json({ sources: await listSources(DB) }))
       case '/api/articles':

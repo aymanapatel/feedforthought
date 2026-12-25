@@ -14,7 +14,7 @@ type Entry = {
   commentCount?: number
 }
 
-function clean(s = '', size = 420) {
+export function clean(s = '', size = 420) {
   return decodeHTML(s.slice(0, 5000).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'))
     .replace(/<[^>]{1,1000}>/g, ' ')
     .replace(/[\x00-\x1f]+/g, ' ')
@@ -227,7 +227,10 @@ export function normalize(s: Source, e: Entry, now = Date.now()): Article | null
   }
 }
 
-export async function download(s: Source, now = Date.now()) {
+export async function download(
+  s: Pick<Source, 'type' | 'url'> & Partial<Pick<Source, 'etag' | 'modified' | 'lastSuccess'>>,
+  now = Date.now(),
+) {
   const target = new URL(s.url)
   if (s.type === 'nvd') {
     target.searchParams.set(

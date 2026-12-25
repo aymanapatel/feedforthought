@@ -401,3 +401,34 @@ test('AI reading list resolves links independently of D1 and retries unavailable
     ],
   })
 })
+
+test('AI journal accepts additional RSS and Atom sources with their own topics', async (t) => {
+  const { aiSources } = await import('../data/aiSources.ts')
+  const start = aiSources.length
+  t.after(() => {
+    aiSources.splice(start)
+  })
+  aiSources.push(
+    { id: 'lab', type: 'atom', url: 'https://lab.example/feed', topic: 'Robotics' },
+    { id: 'papers', type: 'rss', url: 'https://papers.example/feed', topic: 'Research' },
+  )
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async (url: URL) =>
+      new Response(
+        url.hostname === 'lab.example'
+          ? '<feed><entry><title>Robots &amp; people</title><link href="/robots"/></entry></feed>'
+          : '<rss><item><title>New study</title><link>https://papers.example/study</link></item></rss>',
+      ),
+  )
+  const read = (id: string) =>
+    worker.fetch(new Request('https://example.org/api/ai?source=' + id), { DB: {} as D1Database }, ctx)
+  assert.equal((await read('unknown')).status, 404)
+  assert.deepEqual(await (await read('lab')).json(), {
+    items: [{ title: 'Robots & people', url: 'https://lab.example/robots', date: '', topic: 'Robotics' }],
+  })
+  assert.deepEqual(await (await read('papers')).json(), {
+    items: [{ title: 'New study', url: 'https://papers.example/study', date: '', topic: 'Research' }],
+  })
+})
