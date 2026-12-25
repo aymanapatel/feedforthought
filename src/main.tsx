@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
@@ -527,6 +527,8 @@ function segment(value = '') {
     return value
   }
 }
+const AiReading = lazy(() => import('./AiReading'))
+
 function App() {
   const appearance = useAppearance()
   const [path, change] = useState(location.pathname + location.search)
@@ -593,6 +595,10 @@ function App() {
       <Header appearance={appearance} view={view} sources={sources} onSearch={() => showSearch(true)} />
       {view === 'projects' || view === 'sources' ? (
         <Directory key={view} projects={view === 'projects'} sources={sources} />
+      ) : view === 'ai' ? (
+        <Suspense fallback={<p role="status">Loading AI Journal…</p>}>
+          <AiReading />
+        </Suspense>
       ) : view === 'mcp-info' ? (
         <McpGuide />
       ) : (

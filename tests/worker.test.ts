@@ -366,3 +366,69 @@ test('repeat reads come from the cache, failures and MCP calls do not', async (t
   assert.equal(reads, before + 2)
   assert.equal(store.size, size)
 })
+
+test('AI reading list resolves links independently of D1 and retries unavailable sources', async (t) => {
+  const request = new Request('https://example.org/api/ai')
+  const link = (href: string, topic: string) => `<a class="article-list-item" href="${href}">
+    <span class="article-list-date">Dec 17, 2026</span>
+    <span class="article-list-category">${topic}</span>
+    <span class="article-list-title">Agents &amp; tools</span></a>`
+  const page =
+    link('/blogs/tools', 'Agents') +
+    link('javascript:alert(1)', 'RAG') +
+    link('/journal', 'Personal') +
+    link('https://example.com/evals', 'Evals')
+  const responses = [
+    new Response('unavailable', { status: 503 }),
+    new Response('<html/>'),
+    new Response(page),
+  ]
+  t.mock.method(globalThis, 'fetch', async () => responses.shift()!)
+  const read = () => worker.fetch(request, { DB: {} as D1Database }, ctx)
+  assert.equal((await read()).status, 502)
+  assert.equal((await read()).status, 502)
+  const result = await read()
+  assert.equal(result.headers.get('Cache-Control'), 'public, max-age=3600')
+  assert.deepEqual(await result.json(), {
+    items: [
+      {
+        title: 'Agents & tools',
+        topic: 'Agents',
+        date: 'Dec 17, 2026',
+        url: 'https://antaripasaha.com/blogs/tools',
+      },
+      { title: 'Agents & tools', topic: 'Evals', date: 'Dec 17, 2026', url: 'https://example.com/evals' },
+    ],
+  })
+})
+
+test('AI journal accepts additional RSS and Atom sources with their own topics', async (t) => {
+  const { aiSources } = await import('../data/aiSources.ts')
+  const start = aiSources.length
+  t.after(() => {
+    aiSources.splice(start)
+  })
+  aiSources.push(
+    { id: 'lab', type: 'atom', url: 'https://lab.example/feed', topic: 'Robotics' },
+    { id: 'papers', type: 'rss', url: 'https://papers.example/feed', topic: 'Research' },
+  )
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async (url: URL) =>
+      new Response(
+        url.hostname === 'lab.example'
+          ? '<feed><entry><title>Robots &amp; people</title><link href="/robots"/></entry></feed>'
+          : '<rss><item><title>New study</title><link>https://papers.example/study</link></item></rss>',
+      ),
+  )
+  const read = (id: string) =>
+    worker.fetch(new Request('https://example.org/api/ai?source=' + id), { DB: {} as D1Database }, ctx)
+  assert.equal((await read('unknown')).status, 404)
+  assert.deepEqual(await (await read('lab')).json(), {
+    items: [{ title: 'Robots & people', url: 'https://lab.example/robots', date: '', topic: 'Robotics' }],
+  })
+  assert.deepEqual(await (await read('papers')).json(), {
+    items: [{ title: 'New study', url: 'https://papers.example/study', date: '', topic: 'Research' }],
+  })
+})

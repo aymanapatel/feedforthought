@@ -1288,7 +1288,7 @@ select {
 .more-nav {
   display: none;
 }
-@media (max-width: 670px) {
+@media (max-width: 760px) {
   .navlinks {
     flex: 1;
   }
