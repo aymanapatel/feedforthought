@@ -15,9 +15,6 @@
   font-size: clamp(40px, 5vw, 64px);
   letter-spacing: -0.06em;
 }
-.ai-mast a {
-  font-size: 15px;
-}
 .ai-mast span,
 .ai-kicker,
 .ai-reading small {
