@@ -1285,50 +1285,97 @@ select {
   color: #a8d1fb;
 }
 
-.more-nav {
+.classics a {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.classics strong {
+  font: 650 1.65rem var(--serif);
+}
+.classics span {
+  color: var(--soft);
+}
+.classics h2 {
+  margin: 28px 0 12px;
+}
+nav[aria-label='Reading sections'] {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.navlinks {
+  flex: 1;
+  justify-content: space-between;
+}
+.navlinks a {
+  padding-inline: clamp(9px, 1vw, 16px);
+  justify-content: center;
+  flex: 1;
+}
+.navlinks svg {
   display: none;
 }
-@media (max-width: 760px) {
-  .navlinks {
-    flex: 1;
+.more-nav {
+  margin: 0 14px;
+}
+.more-nav .drop {
+  min-width: 205px;
+  color: var(--ink);
+}
+.more-nav a {
+  display: flex;
+  height: 42px;
+  border: none;
+}
+.more-nav a:not(.selected):hover {
+  color: var(--red);
+}
+.more-nav summary b {
+  display: none;
+}
+@media (max-width: 600px) {
+  .more-nav:has(.selected) summary span {
+    display: none;
   }
+  .more-nav:has(.selected) summary b {
+    display: block;
+    max-width: 28vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1101px) {
+  .more-nav a:nth-child(-n + 7) {
+    display: none;
+  }
+}
+@media (max-width: 1100px) and (min-width: 861px) {
+  .navlinks a:nth-child(n + 8),
+  .more-nav a:nth-child(-n + 5) {
+    display: none;
+  }
+}
+@media (max-width: 860px) and (min-width: 601px) {
+  .navlinks a:nth-child(n + 5),
+  .more-nav a:nth-child(-n + 2) {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
   .navlinks a:nth-child(n + 3) {
     display: none;
   }
   .navlinks a {
-    flex: 1;
-    justify-content: center;
+    padding-inline: 6px;
   }
   .more-nav {
-    display: block;
-    width: 25%;
-    font-size: 13px;
-  }
-  .more-nav summary {
-    justify-content: center;
-    width: 100%;
-  }
-  .more-nav summary:hover {
-    color: var(--white);
+    margin-inline: 10px;
   }
   .more-nav .drop {
-    top: calc(100% + 8px);
-    color: var(--ink);
-  }
-  .more-nav a {
-    display: flex;
-    height: 42px;
-    border: none;
-  }
-  .more-nav a:not(.selected):hover {
-    color: var(--red);
-  }
-  [data-edition='Encarta'] .more-nav summary {
-    color: #14284c;
-  }
-  [data-edition='Terminal'] .navlinks a {
-    font-size: 12px;
-    padding-inline: 5px;
+    right: -20px;
   }
 }
 @media (max-width: 365px) {

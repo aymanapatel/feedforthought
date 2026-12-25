@@ -83,9 +83,6 @@ export default function AiReading() {
     <main className="ai-reading">
       <div className="ai-mast">
         <h1>AI Journal</h1>
-        <a href="https://antaripasaha.com/blogs" target="_blank" rel="noreferrer">
-          Issue 01 selections by Antaripa Saha <ArrowUpRight size={15} />
-        </a>
         <span>Issue 01 · December 2026</span>
       </div>
       <div className="ai-filters" role="search" aria-label="AI Journal" onChange={() => setLimit(pageSize)}>

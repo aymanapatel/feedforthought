@@ -320,6 +320,24 @@ function Row({ a, open, save }: Actions & { a: Article }) {
     </article>
   )
 }
+const sectionNotes: Record<string, string> = {
+  today: 'The past 24 hours, ranked by impact, coverage and recency.',
+  'deep-dives': 'Detailed investigations, benchmarks and technical walkthroughs.',
+  postmortems: 'Outage reports, root causes and lessons from production.',
+  'under-the-hood': 'How engineers build systems and how those systems work internally.',
+  evergreen: 'Enduring essays and practical guides worth returning to.',
+}
+
+const classics = [
+  ['The Twelve-Factor App', 'Adam Wiggins', 'https://12factor.net/'],
+  [
+    'Latency Numbers Every Programmer Should Know',
+    'Colin Scott',
+    'https://colin-scott.github.io/personal_website/research/interactive_latency.html',
+  ],
+  ['The Architecture of Open Source Applications', 'Amy Brown and Greg Wilson', 'https://aosabook.org/en/'],
+]
+
 function Feed({
   view,
   id,
@@ -488,10 +506,17 @@ function Feed({
             )}
           </div>
         )}
-        {view === 'brief' && (
-          <p className="intro">
-            The most important stories from the past 24 hours, ranked by impact and coverage.
-          </p>
+        {sectionNotes[view] && <p className="intro">{sectionNotes[view]}</p>}
+        {view === 'evergreen' && (
+          <section className="classics">
+            {classics.map(([name, author, url]) => (
+              <a key={url} href={url} target="_blank" rel="noreferrer">
+                <strong>{name}</strong>
+                <span>{author}</span>
+              </a>
+            ))}
+            {items.length > 0 && <h2>Recent guides</h2>}
+          </section>
         )}
         {rest.map((a) => (
           <Row key={a.id} a={a} open={open} save={save} />
@@ -502,6 +527,7 @@ function Feed({
             Couldn’t load articles. Try again
           </button>
         ) : (
+          view !== 'evergreen' &&
           !items.length &&
           (local || !feed.busy) && (
             <div className="empty">
@@ -537,7 +563,7 @@ function App() {
   const [story, open] = useState<Article | null>(null),
     [search, showSearch] = useState(false)
   const [, part, id] = path.split('?')[0].split('/').map(segment)
-  const view = part || 'latest'
+  const view = part === 'brief' ? 'today' : part || 'latest'
   useEffect(() => {
     const sync = () => {
       change(location.pathname + location.search)

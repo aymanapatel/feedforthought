@@ -32,7 +32,7 @@
     "topic": "Evals",
     "date": "Sep 01, 2026",
     "url": "https://hugobowne.substack.com/p/how-evals-are-central-to-harness",
-    "summary": "Adding tools or memory changes what an agent can do. Antaripa Saha explains how to use traces, domain-specific failure criteria and tested judges to find out whether those changes actually help users.",
+    "summary": "Adding tools or memory changes what an agent can do. The essay explains how to use traces, domain-specific failure criteria and tested judges to find out whether those changes actually help users.",
     "archive": "https://web.archive.org/web/20261116112619/https://hugobowne.substack.com/p/how-evals-are-central-to-harness"
   },
   {
@@ -61,7 +61,7 @@
     "topic": "RAG",
     "date": "Jul 11, 2026",
     "url": "https://antaripasaha.com/blogs/when-search-needs-to-see",
-    "summary": "When a chart carries the answer, what should a search engine index? Saha compares complete retrieval systems and explains how pairing page images with text and metadata influenced the results."
+    "summary": "When a chart carries the answer, what should a search engine index? The study compares complete retrieval systems and explains how pairing page images with text and metadata influenced the results."
   },
   {
     "title": "What actually improves PDF retrieval?",
@@ -82,21 +82,21 @@
     "topic": "VLM",
     "date": "Oct 06, 2024",
     "url": "https://www.notion.so/antaripasaha/ColPali-Document-Retrieval-with-Vision-Language-Models-10f5314a5639803d94d0d7ac191bb5b1",
-    "summary": "ColPali turns page images into searchable representations. Saha explains how matching words in a query to visual regions preserves layout clues that can disappear when a parser flattens a table into text."
+    "summary": "ColPali turns page images into searchable representations. The article explains how matching words in a query to visual regions preserves layout clues that can disappear when a parser flattens a table into text."
   },
   {
     "title": "Writing in the Margins: Proposed solution to Lost in the Middle",
     "topic": "Paper Dissect",
     "date": "Sept 05, 2024",
     "url": "https://antaripasaha.com/blogs/writing-in-the-margins",
-    "summary": "Writing in the Margins gives a model a chance to jot down relevant evidence as it processes a long document in chunks. Saha explains how the model reuses cached computations and keeps temporary notes from interfering with later passages."
+    "summary": "Writing in the Margins gives a model a chance to jot down relevant evidence as it processes a long document in chunks. The article explains how the model reuses cached computations and keeps temporary notes from interfering with later passages."
   },
   {
     "title": "Physics of Language Models: Understanding hidden reasoning process",
     "topic": "Paper Dissect",
     "date": "Sept 21, 2024",
     "url": "https://antaripasaha.com/blogs/physics-of-language-models",
-    "summary": "In a controlled reasoning experiment, a narrower 16-layer model beat a larger four-layer model on harder problems. Saha explores what depth gives a network when a solution requires several dependent steps."
+    "summary": "In a controlled reasoning experiment, a narrower 16-layer model beat a larger four-layer model on harder problems. The analysis explores what depth gives a network when a solution requires several dependent steps."
   },
   {
     "title": "Parse and Retrieve Dense Tables Accurately with Tensorlake",
@@ -168,14 +168,14 @@
     "topic": "Memory",
     "date": "April 29, 2025",
     "url": "https://antaripasaha.com/blogs/why-do-humans-forget",
-    "summary": "Saha explores why material that once felt obvious becomes hard to recall. She connects the changing strength of neural connections with the roles of repetition, sleep and attention in keeping a memory accessible."
+    "summary": "Why does material that once felt obvious become hard to recall? The essay explores how repetition, sleep and attention help keep memories accessible as neural connections change."
   },
   {
     "title": "Human level memory for systems",
     "topic": "Memory",
     "date": "July 16, 2025",
     "url": "https://www.notion.so/antaripasaha/Human-level-memory-for-systems-2315314a56398011a2b1c52481a419db",
-    "summary": "Saving isolated facts from chats captures only a fraction of what people remember. Saha considers how repeated experiences, emotion and information from multiple senses shape which details persist."
+    "summary": "Saving isolated facts from chats captures only a fraction of what people remember. The essay considers how repeated experiences, emotion and information from multiple senses shape which details persist."
   },
   {
     "title": "Hybrid RAG with Tavily",

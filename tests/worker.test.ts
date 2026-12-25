@@ -432,3 +432,29 @@ test('AI journal accepts additional RSS and Atom sources with their own topics',
     items: [{ title: 'New study', url: 'https://papers.example/study', date: '', topic: 'Research' }],
   })
 })
+
+test('reading sections select matching headlines before pagination and keep the brief alias', async () => {
+  const { db, raw } = database()
+  raw.exec(
+    "INSERT INTO sources(slug,name,category,ecosystem,type,url,repo) VALUES('x','x','News','Go','rss','https://example.org','')",
+  )
+  const insert = raw.prepare(`INSERT INTO articles
+    (id,sourceSlug,sourceName,domain,url,title,summary,author,primaryTopic,topics,release,clusterId,importanceScore,publishedAt,category,security)
+    VALUES(?,'x','Example','example.org','https://example.org/',?,'','','Go','[]',0,?,54,?,'News',0)`)
+  const routes = ['postmortems', 'under-the-hood', 'deep-dives', 'evergreen']
+  const titles = [
+    'Outage report',
+    'How we built a cache',
+    'A deep dive into Go',
+    'An introduction to Go',
+    'Daily roundup',
+  ]
+  titles.forEach((title, i) =>
+    insert.run(String(i), title, String(i), new Date(Date.now() - (4 - i) * 86400000).toISOString()),
+  )
+  const read = async (view: string) =>
+    (await query(db, new URLSearchParams({ view, limit: '1' }))).articles.map((a) => a.title)
+  for (const [i, route] of routes.entries()) assert.deepEqual(await read(route), [titles[i]])
+  assert.deepEqual(await read('today'), [titles[4]])
+  assert.deepEqual(await read('brief'), await read('today'))
+})

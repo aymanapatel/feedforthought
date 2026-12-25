@@ -7,6 +7,10 @@ import {
   ChevronDown,
   ExternalLink,
   FileText,
+  Microscope,
+  History,
+  Cpu,
+  Trees,
   Layers,
   MessageSquare,
   Monitor,
@@ -28,11 +32,15 @@ import {
 import type { Article, Source } from '../worker/types'
 export const nav = [
   ['latest', 'Latest', Newspaper],
-  ['releases', 'Releases', Tags],
+  ['today', 'Today', FileText],
+  ['deep-dives', 'Deep dives', Microscope],
+  ['postmortems', 'Postmortems', History],
+  ['under-the-hood', 'Under the hood', Cpu],
+  ['evergreen', 'Evergreen', Trees],
   ['ai', 'AI', Orbit],
-  ['projects', 'Projects', Boxes],
-  ['brief', 'Today’s brief', FileText],
+  ['releases', 'Releases', Tags],
   ['security', 'Security', ShieldCheck],
+  ['projects', 'Projects', Boxes],
   ['sources', 'Sources', Radio],
 ] as const
 export const editions = [
@@ -70,6 +78,7 @@ export function Link({
     <a
       href={to}
       title={title}
+      aria-current={className === 'selected' ? 'page' : undefined}
       className={className}
       onClick={(e) => {
         if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
@@ -211,9 +220,9 @@ export function Header({
           </button>
         </div>
       </header>
-      <nav>
+      <nav aria-label="Reading sections">
         <div className="navlinks">
-          {nav.map(([key, name, Glyph]) => (
+          {nav.slice(0, 9).map(([key, name, Glyph]) => (
             <Link
               key={key}
               className={view === key || (view === 'project' && key === 'projects') ? 'selected' : ''}
@@ -224,7 +233,15 @@ export function Header({
             </Link>
           ))}
         </div>
-        <Menu label="More" styleName="more-nav">
+        <Menu
+          label={
+            <>
+              <span>More</span>
+              <b>{nav.find(([key]) => key === view)?.[1]}</b>
+            </>
+          }
+          styleName="more-nav"
+        >
           {nav.slice(2).map(([key, name, Glyph]) => (
             <Link key={key} className={view === key ? 'selected' : ''} to={'/' + key}>
               <Glyph size={16} />
