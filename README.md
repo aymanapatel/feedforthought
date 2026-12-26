@@ -70,7 +70,7 @@ Page requests use D1 only for content. Each Cloudflare location caches article r
 
 - The Community sidebar links to `/community/hacker-news` and `/community/lobsters`. The poller reads Hacker News front-page stories via Algolia and the Lobsters hottest JSON feed. Scores and comment counts are snapshots, updated when a story reappears. Apply migration `0004_community.sql` before deploying the updated Worker. It upgrades the two default feed URLs and preserves custom subscriptions.
 - `/api/articles` returns `{articles, hasMore}`. Parameters: `view` (news, releases, security, brief, jdk, community, radar), `q`, `sourceSlug`, `category`, `topic`, `primaryTopic`, `clusterId`, `sort=top`, `limit` (1–50), `offset`.
-- `/api/sources` returns public feed definitions and health. `/rss.xml` and `/atom.xml` syndicate the latest 20 items.
+- `/api/sources` returns public feed definitions and health. `/rss.xml` and `/atom.xml` syndicate the latest 20 items. They accept the same filters as `/api/articles`, such as `/rss.xml?topic=Rust` or `/atom.xml?sourceSlug=react`; the icon beside each page heading links to its feed.
 - The footer’s **MCP** link opens `/mcp-info` with client-specific setup instructions. Copy the server URL from the guide into your client; no API key is required.
 - `/mcp` is a stateless Streamable HTTP JSON-RPC POST endpoint. Tools: `get_latest_news`, `search_news` (query), `get_story_cluster` (clusterId), `get_release_radar` (optional category), `list_sources`, `get_security_advisories`. Resources: `news://brief/today` and `news://releases/latest`.
 

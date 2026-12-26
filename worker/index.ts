@@ -107,6 +107,13 @@ function syndicate(items: Article[], url: URL) {
   const esc = (s: string) =>
     s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
   const home = esc(url.origin)
+  const self = esc(url.href)
+  // Name the feed after its filters, so subscriptions can be told apart in a reader.
+  const get = (k: string) => url.searchParams.get(k)?.slice(0, 120)
+  const source = get('sourceSlug') && (items[0]?.sourceName || get('sourceSlug'))
+  const filters = [source, get('topic'), get('category'), get('q')].filter(Boolean)
+  const subject = filters.length ? filters : [get('view')].filter(Boolean)
+  const title = esc(['Feedforthought', ...subject].join(': '))
   const entries = items
     .map((a) => {
       const name = '<title>' + esc(a.title) + '</title>',
@@ -139,16 +146,20 @@ function syndicate(items: Article[], url: URL) {
     })
     .join('')
   const xml = atom
-    ? '<feed xmlns="http://www.w3.org/2005/Atom"><title>Feedforthought</title><id>' +
-      home +
-      '/</id><link href="' +
-      home +
-      '/atom.xml" rel="self"/><updated>' +
+    ? '<feed xmlns="http://www.w3.org/2005/Atom"><title>' +
+      title +
+      '</title><id>' +
+      (url.search ? self : home + '/') +
+      '</id><link href="' +
+      self +
+      '" rel="self"/><updated>' +
       (items[0]?.publishedAt || new Date().toISOString()) +
       '</updated>' +
       entries +
       '</feed>'
-    : '<rss version="2.0"><channel><title>Feedforthought</title><description>Developer news and releases</description><link>' +
+    : '<rss version="2.0"><channel><title>' +
+      title +
+      '</title><description>Developer news and releases</description><link>' +
       home +
       '/</link>' +
       entries +
@@ -195,7 +206,7 @@ export default {
       case '/rss.xml':
       case '/atom.xml':
         return cached(request, ctx, 60, async () =>
-          syndicate((await query(DB, new URLSearchParams())).articles, url),
+          syndicate((await query(DB, url.searchParams)).articles, url),
         )
       default:
         return new Response('Not found', { status: 404 })
