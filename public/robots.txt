@@ -1,0 +1,5 @@
+# Leave /api/ open: search engines need it to render the stories.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.feedforthought.tech/sitemap.xml

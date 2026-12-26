@@ -4,6 +4,7 @@ import { listSources, query, poll } from './db.ts'
 import { SUMMARY_CRON, summarize } from './summaries.ts'
 import type { Env, Article } from './types.ts'
 import { resources, tools } from './mcpCatalog.ts'
+import { servePage, sitemap } from './pages.ts'
 const fields: Record<string, string[]> = {
   search_news: ['query'],
   get_story_cluster: ['clusterId'],
@@ -175,7 +176,8 @@ async function cached(
   return res
 }
 export default {
-  async fetch(request: Request, { DB }: Env, ctx: ExecutionContext) {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    const { DB } = env
     const url = new URL(request.url)
     switch (url.pathname) {
       case '/mcp':
@@ -197,8 +199,11 @@ export default {
         return cached(request, ctx, 60, async () =>
           syndicate((await query(DB, new URLSearchParams())).articles, url),
         )
+      case '/sitemap.xml':
+        return cached(request, ctx, 3600, () => sitemap(DB))
       default:
-        return new Response('Not found', { status: 404 })
+        if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 })
+        return servePage(request, env)
     }
   },
   async scheduled(event: ScheduledController, env: Env) {

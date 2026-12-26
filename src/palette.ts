@@ -1,5 +1,6 @@
 import type { Source } from '../worker/types.ts'
 import { projectsFor } from './companions.ts'
+import { technologies } from './pages.ts'
 
 export type Entry = {
   id: string
@@ -16,10 +17,6 @@ export type Entry = {
 export type Scope = 'all' | 'stories' | 'source' | 'topic' | 'action'
 export const prefixes: Record<string, Scope> = { '@': 'source', '#': 'topic', '>': 'action' }
 
-const technologies =
-  'Java,JavaScript,TypeScript,Python,Rust,Go,Kotlin,React,Node.js,PostgreSQL,Kubernetes,Docker,Spring Boot,Linux,Redis,Ruby,PHP,Deno,SQLite'.split(
-    ',',
-  )
 // What people type, keyed by the compact form of the name it stands for.
 const aliases: Record<string, string> = {
   javascript: 'js ecmascript',
