@@ -39,6 +39,13 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1d1b" />
+    <script>
+      // Set the reading style before anything is drawn.
+      try {
+        document.documentElement.dataset.edition = localStorage.edition || 'Newspaper'
+        document.documentElement.classList.toggle('dark', localStorage.dark === 'true')
+      } catch {}
+    </script>
     <title>Developer news, releases and security advisories | Feedforthought</title>
   </head>
   <body style="margin: 0">
