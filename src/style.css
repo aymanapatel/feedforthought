@@ -683,6 +683,15 @@ body:has(dialog[open]) {
   justify-content: space-between;
   margin-top: 24px;
 }
+.share-note {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--soft);
+}
+.modalfoot .square {
+  width: 44px;
+  height: 44px;
+}
 .author {
   color: var(--soft);
   font-size: 13px;
