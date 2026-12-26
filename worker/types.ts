@@ -42,5 +42,6 @@ export interface Article {
 }
 export interface Env {
   DB: D1Database
+  ASSETS: Fetcher
   OPENROUTER_API_KEY?: string
 }

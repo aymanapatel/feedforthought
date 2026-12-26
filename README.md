@@ -74,6 +74,12 @@ Page requests use D1 only for content. Each Cloudflare location caches article r
 - The footer’s **MCP** link opens `/mcp-info` with client-specific setup instructions. Copy the server URL from the guide into your client; no API key is required.
 - `/mcp` is a stateless Streamable HTTP JSON-RPC POST endpoint. Tools: `get_latest_news`, `search_news` (query), `get_story_cluster` (clusterId), `get_release_radar` (optional category), `list_sources`, `get_security_advisories`. Resources: `news://brief/today` and `news://releases/latest`.
 
+## Search engines
+
+`src/pages.ts` holds the title, description and heading of every page, and the Worker writes them into the HTML before sending it. Add new pages there: any address it does not know is served with a 404 status. `/sitemap.xml` lists the projects, technologies and sections that currently have stories. Saved, search, story coverage and empty project pages ask not to be indexed.
+
+Pages run the Worker, so page views count towards its daily request limit.
+
 ## Installed app
 
 The site can be installed from the browser. `public/sw.js` keeps the app shell available offline, along with saved articles, which are stored as excerpts. The news itself always comes from the network.

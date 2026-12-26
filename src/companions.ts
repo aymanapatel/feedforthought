@@ -1,7 +1,7 @@
 import type { Source } from '../worker/types.ts'
 
 export type Project = Pick<Source, 'slug' | 'name' | 'category' | 'ecosystem' | 'repo' | 'url' | 'status'> &
-  Partial<Pick<Source, 'error' | 'checkedAt'>> & {
+  Partial<Pick<Source, 'error' | 'checkedAt' | 'type'>> & {
     site?: string
     coverage?: string
   }

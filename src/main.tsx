@@ -33,6 +33,15 @@ import {
 import { CommandPalette } from './CommandPalette'
 import { projectsFor, companionsFor, type Project } from './companions'
 import { McpGuide } from './McpGuide'
+import {
+  communityNames,
+  communityPage,
+  missingPage,
+  projectPage,
+  sectionPage,
+  sections,
+  topicPage,
+} from './pages'
 import './style.css'
 
 type Result = { articles: Article[]; hasMore: boolean }
@@ -275,9 +284,9 @@ function Feature({ a, open, save }: Actions & { a: Article }) {
           Top story
           <span /> {a.primaryTopic}
         </div>
-        <h1>
+        <h2>
           <button onClick={() => open(a)}>{a.title}</button>
-        </h1>
+        </h2>
         <p>{a.summary}</p>
         <div className="info">
           <SourceLine a={a} />
@@ -305,9 +314,9 @@ function Row({ a, open, save }: Actions & { a: Article }) {
             <span className="topic">{a.release ? a.category : a.primaryTopic}</span>
           )}
         </div>
-        <h3>
+        <h2>
           <button onClick={() => open(a)}>{a.title}</button>
-        </h3>
+        </h2>
         {a.summary && <p>{a.summary}</p>}
         {a.discussionUrl && (
           <div className="community-meta">
@@ -393,8 +402,8 @@ function Feed({
     (
       {
         cluster: 'Story coverage',
-        topic: id,
-        project: project?.name || id,
+        topic: topicPage(id || '').heading,
+        project: project ? projectPage(project).heading : id,
         search: 'Results for “' + search + '”',
         saved: 'Saved articles',
         community: community?.name || 'Community',
@@ -439,7 +448,7 @@ function Feed({
       <main>
         {lead && <Feature a={lead} open={open} save={save} />}
         <div className="section-head">
-          <h2>{title}</h2>
+          <h1>{title}</h1>
           {community && (
             <a href={community.site} className="community-site" target="_blank" rel="noreferrer">
               Visit site <ArrowUpRight size={15} />
@@ -596,6 +605,23 @@ function App() {
       window.removeEventListener('keydown', key)
     }
   }, [])
+  useEffect(() => {
+    const project =
+      view === 'project' &&
+      (projectsFor(sources).find((p) => p.slug === id) || sources.find((s) => s.slug === id))
+    // The Worker already sent the right title, so leave it alone until the project's name is known.
+    if (view === 'project' && !project && !sources.length) return
+    const page = project
+      ? projectPage(project)
+      : view === 'topic' && id
+        ? topicPage(id)
+        : view === 'community' && Object.hasOwn(communityNames, id)
+          ? communityPage(id)
+          : Object.hasOwn(sections, view)
+            ? sectionPage(view)
+            : missingPage
+    document.title = page.title
+  }, [view, id, sources])
   function save(a: Article) {
     const active = saved.some((b) => a.id === b.id)
     const label = active ? 'Remove from saved' : 'Save article'

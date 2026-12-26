@@ -325,7 +325,7 @@ aside {
   border-bottom: 4px double var(--ink);
   margin-bottom: 24px;
 }
-.feature h1 {
+.feature h2 {
   font-size: clamp(37px, 3.48vw, 53px);
   line-height: 1.015;
   margin: 17px 0 10px;
@@ -414,10 +414,11 @@ aside h2 {
   justify-content: space-between;
   padding-bottom: 10px;
 }
-h2 {
+h2,
+.section-head h1 {
   font-size: 31px;
 }
-.section-head h2,
+.section-head h1,
 aside h2 {
   padding-top: 5px;
 }
@@ -436,7 +437,7 @@ aside h2 {
   border-bottom: 1px solid var(--line);
   position: relative;
 }
-.row h3 {
+.row h2 {
   font-size: clamp(23px, 1.9vw, 29px);
   margin: 10px 0 5px;
   line-height: 1.12;
@@ -874,7 +875,7 @@ select {
   padding: 16px;
   border: 3px ridge #b6bdc1;
 }
-[data-edition='Encarta'] .feature h1 {
+[data-edition='Encarta'] .feature h2 {
   font-size: clamp(28px, 2.4vw, 43px);
   line-height: 1.15;
 }
@@ -903,7 +904,7 @@ select {
   display: block;
   padding-bottom: 15px;
 }
-[data-edition='Terminal'] .feature h1 {
+[data-edition='Terminal'] .feature h2 {
   font-size: 28px;
 }
 [data-edition='Terminal'] .art,
@@ -913,7 +914,7 @@ select {
 [data-edition='Terminal'] .row {
   padding-block: 10px;
 }
-[data-edition='Terminal'] .row h3 {
+[data-edition='Terminal'] .row h2 {
   font-size: 17px;
   line-height: 1.25;
   letter-spacing: 0;
@@ -925,7 +926,8 @@ select {
   color: white;
   padding: 6px 10px;
 }
-[data-edition='Terminal'] h2 {
+[data-edition='Terminal'] h2,
+[data-edition='Terminal'] .section-head h1 {
   font-size: 19px;
 }
 [data-edition='Terminal'] .release {
@@ -956,7 +958,7 @@ select {
   .feature {
     grid-template-columns: 1.33fr 1fr;
   }
-  .feature h1 {
+  .feature h2 {
     font-size: 34px;
   }
   .feature p {
@@ -1019,7 +1021,7 @@ select {
   .feature {
     grid-template-columns: 1.35fr 1fr;
   }
-  .feature h1 {
+  .feature h2 {
     font-size: 31px;
   }
   .feature p {
@@ -1045,6 +1047,7 @@ select {
     padding-left: 8px;
   }
   h2,
+  .section-head h1,
   aside h2 {
     font-size: 25px;
   }
@@ -1085,7 +1088,7 @@ select {
     padding-bottom: 20px;
     margin-bottom: 16px;
   }
-  .feature h1 {
+  .feature h2 {
     font-size: clamp(30px, 5vw, 40px);
   }
   .feature p {
@@ -1120,7 +1123,7 @@ select {
   .row p {
     font-size: 14px;
   }
-  .row h3 {
+  .row h2 {
     font-size: 23px;
     line-height: 1.13;
   }
@@ -1209,7 +1212,7 @@ select {
   .feature-text {
     display: contents;
   }
-  .feature h1 {
+  .feature h2 {
     font-size: clamp(30px, 8.4vw, 40px);
     margin: 12px 0 5px;
   }
@@ -1244,7 +1247,7 @@ select {
   .filters summary {
     gap: 4px;
   }
-  .section-head h2 {
+  .section-head h1 {
     font-size: 24px;
   }
   .meta {
@@ -1473,7 +1476,7 @@ nav[aria-label='Reading sections'] {
   .story-art {
     grid-area: 2/2/4/3;
   }
-  .row-copy h3 {
+  .row-copy h2 {
     grid-area: 2/1;
     font-size: 21px;
     line-height: 1.14;
