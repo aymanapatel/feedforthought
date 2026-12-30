@@ -64,7 +64,7 @@ export async function poll(db: D1Database, now = Date.now()) {
           }
         }
         const time = new Date(now).toISOString()
-        const minutes = s.type === 'github' ? 105 : s.type === 'kev' ? 180 : 15
+        const minutes = s.type === 'github' ? 240 : s.type === 'kev' ? 360 : 60
         statements.push(
           db
             .prepare(

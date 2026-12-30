@@ -16,7 +16,7 @@ Open [localhost:8787](http://localhost:8787). The command builds the client, mig
 Wrangler does not run the production schedule automatically in local development. Trigger one batch while the preview is running:
 
 ```sh
-curl 'http://127.0.0.1:8787/cdn-cgi/handler/scheduled?cron=*+*+*+*+*'
+curl 'http://127.0.0.1:8787/cdn-cgi/handler/scheduled?cron=*/5+*+*+*+*'
 ```
 
 ## OpenRouter summaries
@@ -62,7 +62,7 @@ npm run deploy
 
 The first scheduled pass validates and ingests each pending feed. Production starts with empty article tables. Open `/sources` to monitor it. A 404/410 is marked dead and retried daily; timeouts, blocked requests, invalid feeds and other failures back off for 15 minutes to 12 hours. Success resets failures. Subsequent requests send ETag and Last-Modified validators when available.
 
-The minute trigger selects up to three due feeds, isolating CISA KEV. With 309 sources, the initial pass takes about 104 minutes at full throughput. News/API feeds become eligible after 15 minutes, GitHub after 105 minutes and CISA after three hours; actual timing depends on the backlog. This does **not** poll every feed every 15 minutes. Polling is deliberately bounded to the most recent 10 XML or 12 JSON items per feed, with byte caps and a 12-second timeout. Fast feeds can drop items between checks. Queries exclude articles older than 90 days; each run purges up to 100 expired rows.
+The five-minute trigger selects up to three due feeds, isolating CISA KEV. News/API feeds become eligible after 60 minutes, GitHub after 4 hours and CISA after 6 hours; actual timing depends on the backlog. This does **not** poll every feed every 60 minutes. Polling is deliberately bounded to the most recent 10 XML or 12 JSON items per feed, with byte caps and a 12-second timeout. Fast feeds can drop items between checks. Queries exclude articles older than 90 days; each run purges up to 100 expired rows.
 
 Page requests use D1 only for content. Each Cloudflare location caches article responses and syndication feeds for 60 seconds and source health for five minutes, so new stories can appear that much later; `/mcp` is not cached. `public/_headers` sets the lifetimes for static files. A shared URL, identifier (CVE/GHSA/JEP), recognised version announcement or normalised title links articles into a cluster. Related coverage boosts the score; ranked views use recency as well, within the most recent 600 matches. Search is a case-insensitive substring scan. Monitor D1 row reads/writes and Worker CPU in Cloudflare after deployment: actual usage depends on traffic, response size and feed churn. A local dry run does not verify the 10 ms CPU limit.
 

@@ -132,7 +132,7 @@ test('community polls retain the original article, link to the discussion and re
   assert.equal(lobster.summary, 'Details')
   assert.equal(lobster.commentCount, 0)
   points = 22
-  await poll(db, now + 16 * 60000)
+  await poll(db, now + 61 * 60000)
   const hn = await query(db, new URLSearchParams('view=community&sourceSlug=hacker-news'))
   assert.equal(hn.articles.length, 2)
   assert.equal(hn.articles[0].points, 22)
@@ -173,7 +173,7 @@ test('cron bounds work, groups equivalent stories, handles dead URLs, conditiona
     ['jdk kotlin', 0],
   ] as const)
     assert.equal((await query(db, new URLSearchParams({ q }))).articles.length, count, q)
-  await poll(db, now + 16 * 60000)
+  await poll(db, now + 61 * 60000)
   assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM articles').get()?.n, 3)
   await poll(db, now + 91 * 86400000)
   assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM articles').get()?.n, 0)

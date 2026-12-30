@@ -10,7 +10,7 @@
     // Pages go through the Worker for their titles and status. Hashed files and marks do not need it.
     "run_worker_first": ["/*", "!/assets/*", "!/marks/*"],
   },
-  "triggers": { "crons": ["* * * * *", "*/30 * * * *"] },
+  "triggers": { "crons": ["*/5 * * * *", "*/30 * * * *"] },
   "d1_databases": [
     {
       "binding": "DB",
