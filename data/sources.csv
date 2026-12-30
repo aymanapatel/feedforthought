@@ -20,7 +20,6 @@ News,TypeScript Blog,Engineering,rss,https://devblogs.microsoft.com/typescript/f
 News,Docker Blog,Engineering,rss,https://www.docker.com/blog/feed/,
 News,Kubernetes Blog,Engineering,rss,https://kubernetes.io/feed.xml,
 News,PostgreSQL News,Engineering,rss,https://www.postgresql.org/news.rss,
-News,Deno Blog,Engineering,rss,https://deno.com/feed,
 News,Node.js Blog,Engineering,rss,https://nodejs.org/en/feed/blog.xml,
 News,Martin Fowler,Engineering,rss,https://martinfowler.com/feed.atom,
 News,SQLite News,Engineering,atom,https://github.com/sqlite/sqlite/commits/master.atom,
@@ -46,7 +45,6 @@ Frameworks,Micronaut Core,Java,github_releases,https://github.com/micronaut-proj
 Frameworks,Helidon,Java,github_releases,https://github.com/helidon-io/helidon/releases.atom,helidon-io/helidon
 Frameworks,Vert.x Web,Java,github_releases,https://github.com/vert-x3/vertx-web/releases.atom,vert-x3/vertx-web
 Frameworks,Javalin,Java,github_releases,https://github.com/javalin/javalin/releases.atom,javalin/javalin
-Frameworks,Dropwizard,Java,github_releases,https://github.com/dropwizard/dropwizard/releases.atom,dropwizard/dropwizard
 Frameworks,Flow,Java,github_releases,https://github.com/vaadin/flow/releases.atom,vaadin/flow
 Frameworks,Struts,Java,github_releases,https://github.com/apache/struts/releases.atom,apache/struts
 Frameworks,Camel,Java,github_releases,https://github.com/apache/camel/releases.atom,apache/camel
@@ -95,13 +93,11 @@ Languages,Rust,Languages,github_releases,https://github.com/rust-lang/rust/relea
 Languages,Go,Languages,github_tags,https://github.com/golang/go/tags.atom,golang/go
 Languages,Python,Languages,github_tags,https://github.com/python/cpython/tags.atom,python/cpython
 Languages,Node.js,Languages,github_releases,https://github.com/nodejs/node/releases.atom,nodejs/node
-Languages,Deno,Languages,github_releases,https://github.com/denoland/deno/releases.atom,denoland/deno
 Languages,Bun,Languages,github_releases,https://github.com/oven-sh/bun/releases.atom,oven-sh/bun
 Languages,TypeScript,Languages,github_releases,https://github.com/microsoft/TypeScript/releases.atom,microsoft/TypeScript
 Languages,Ruby,Languages,github_tags,https://github.com/ruby/ruby/tags.atom,ruby/ruby
 Languages,PHP,Languages,github_tags,https://github.com/php/php-src/tags.atom,php/php-src
 Languages,Swift,Languages,github_releases,https://github.com/swiftlang/swift/releases.atom,swiftlang/swift
-Languages,Dart,Languages,github_tags,https://github.com/dart-lang/sdk/tags.atom,dart-lang/sdk
 Languages,Elixir,Languages,github_releases,https://github.com/elixir-lang/elixir/releases.atom,elixir-lang/elixir
 Languages,Erlang,Languages,github_releases,https://github.com/erlang/otp/releases.atom,erlang/otp
 Languages,Julia,Languages,github_releases,https://github.com/julialang/julia/releases.atom,julialang/julia
@@ -131,7 +127,6 @@ Frameworks,Hono,JavaScript,github_releases,https://github.com/honojs/hono/releas
 Frameworks,Koa,JavaScript,github_releases,https://github.com/koaJs/koa/releases.atom,koaJs/koa
 Frameworks,Tailwind CSS,JavaScript,github_releases,https://github.com/tailwindlabs/tailwindcss/releases.atom,tailwindlabs/tailwindcss
 Frameworks,Bootstrap,JavaScript,github_releases,https://github.com/twbs/bootstrap/releases.atom,twbs/bootstrap
-Frameworks,Material UI,JavaScript,github_releases,https://github.com/mui/material-ui/releases.atom,mui/material-ui
 Frameworks,Preact,JavaScript,github_releases,https://github.com/preactjs/preact/releases.atom,preactjs/preact
 Frameworks,Electron,JavaScript,github_releases,https://github.com/electron/electron/releases.atom,electron/electron
 Frameworks,Tauri,JavaScript,github_releases,https://github.com/tauri-apps/tauri/releases.atom,tauri-apps/tauri
@@ -184,7 +179,6 @@ Databases,ScyllaDB,Databases,github_releases,https://github.com/scylladb/scyllad
 Databases,etcd,Databases,github_releases,https://github.com/etcd-io/etcd/releases.atom,etcd-io/etcd
 Databases,Druid,Databases,github_releases,https://github.com/apache/druid/releases.atom,apache/druid
 Databases,Pinot,Databases,github_releases,https://github.com/apache/pinot/releases.atom,apache/pinot
-Databases,Hbase,Databases,github_releases,https://github.com/apache/hbase/releases.atom,apache/hbase
 Databases,Vitess,Databases,github_releases,https://github.com/vitessio/vitess/releases.atom,vitessio/vitess
 Databases,Percona Server,Databases,github_releases,https://github.com/percona/percona-server/releases.atom,percona/percona-server
 Databases,RocksDB,Databases,github_releases,https://github.com/facebook/rocksdb/releases.atom,facebook/rocksdb
