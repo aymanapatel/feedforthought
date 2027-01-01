@@ -2,6 +2,7 @@ import { projectsFor } from '../src/companions.ts'
 import {
   communityNames,
   communityPage,
+  feedParams,
   missingPage,
   projectPage,
   SITE,
@@ -11,8 +12,10 @@ import {
   topicPage,
   type Page,
 } from '../src/pages.ts'
-import { listSources } from './db.ts'
-import type { Env, Source } from './types.ts'
+import { cached } from './cache.ts'
+import { listSources, query } from './db.ts'
+import { firstView, initialData, structuredData, type Content } from './html.ts'
+import type { Article, Env, Source } from './types.ts'
 
 const oldest = () => new Date(Date.now() - 90 * 86400000).toISOString()
 const rows = async <T>(db: D1Database, sql: string, ...args: string[]) =>
@@ -73,8 +76,34 @@ export async function resolvePage(db: D1Database, pathname: string): Promise<Pag
   return null
 }
 
+/** The stories or projects on a page. Shares cached API responses with the app. */
+async function loadContent(db: D1Database, ctx: ExecutionContext, url: URL, page: Page): Promise<Content> {
+  if (!page.index || ['/ai', '/sources', '/mcp-info'].includes(page.path)) return {}
+  const api = <T>(path: string, seconds: number, make: () => Promise<unknown>) =>
+    cached(new Request(url.origin + path), ctx, seconds, async () => Response.json(await make())).then((r) =>
+      r.json<T>(),
+    )
+  if (page.path === '/projects') {
+    const { sources } = await api<{ sources: Source[] }>('/api/sources', 300, async () => ({
+      sources: await listSources(db),
+    }))
+    return { sources: projectsFor(sources) as Source[] }
+  }
+  const [part, id] = url.pathname.split('/').slice(1).map(decodeURIComponent)
+  const cloud = part === 'project' ? projectsFor([]).find((p) => p.slug === id) : undefined
+  const key = feedParams(part === 'brief' ? 'today' : part || 'latest', id, cloud?.coverage) + '&offset=0'
+  const result = await api<{ articles: Article[]; hasMore: boolean }>('/api/articles?' + key, 60, () =>
+    query(db, new URLSearchParams(key)),
+  )
+  return { key, ...result }
+}
+
 /** Serve the app with the details of the page that was asked for. */
-export async function servePage(request: Request, { DB, ASSETS }: Env): Promise<Response> {
+export async function servePage(
+  request: Request,
+  { DB, ASSETS }: Env,
+  ctx: ExecutionContext,
+): Promise<Response> {
   const url = new URL(request.url)
   const page = await resolvePage(DB, url.pathname).catch((e) => {
     // Without D1 the address cannot be checked. Serve the plain app and do not call it missing.
@@ -89,27 +118,43 @@ export async function servePage(request: Request, { DB, ASSETS }: Env): Promise<
       : file
   }
   // No validators: the file is the same for every page, but what is sent is not.
-  const app = await ASSETS.fetch(new Request(url.origin + '/', { method: request.method }))
+  const [app, content] = await Promise.all([
+    ASSETS.fetch(new Request(url.origin + '/', { method: request.method })),
+    page
+      ? loadContent(DB, ctx, url, page).catch((e): Content => {
+          console.error('Page content failed:', e)
+          return {}
+        })
+      : {},
+  ])
   if (page === undefined || !app.ok) return app
   const { title, description, path, index } = page ?? missingPage
-  const content = (value: string) => ({
+  const set = (value: string) => ({
     element(e: Element) {
       e.setAttribute('content', value)
     },
   })
   const rewriter = new HTMLRewriter()
     .on('title', { element: (e) => void e.setInnerContent(title) })
-    .on('meta[name="description"]', content(description))
-    .on('meta[property="og:url"]', content(SITE + path))
-    .on('meta[name="robots"]', content(index ? 'index, follow' : 'noindex, follow'))
+    .on('meta[name="description"]', set(description))
+    .on('meta[property="og:url"]', set(SITE + path))
+    .on('meta[name="robots"]', set(index ? 'index, follow' : 'noindex, follow'))
     .on('link[rel="canonical"]', {
       element: (e) => void (page ? e.setAttribute('href', SITE + path) : e.remove()),
     })
+    .on('#root', {
+      element(e) {
+        e.setInnerContent(firstView(page, content), { html: true })
+        e.after(initialData(content), { html: true })
+      },
+    })
+  if (page?.index)
+    rewriter.on('head', { element: (e) => void e.append(structuredData(page), { html: true }) })
   // The home page keeps the share text written in index.html.
   if (page?.path !== '/')
     rewriter
-      .on('meta[property="og:title"], meta[name="twitter:title"]', content(title))
-      .on('meta[property="og:description"]', content(description))
+      .on('meta[property="og:title"], meta[name="twitter:title"]', set(title))
+      .on('meta[property="og:description"]', set(description))
   const res = rewriter.transform(new Response(app.body, { status: page ? 200 : 404, headers: app.headers }))
   res.headers.delete('etag')
   return res

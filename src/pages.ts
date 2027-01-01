@@ -132,6 +132,18 @@ export function projectPage(
     index,
   }
 }
+/** The first API request a page makes. The Worker answers it inside the HTML, so both sides build it here. */
+export function feedParams(view: string, id = '', coverage?: string) {
+  const params = new URLSearchParams({
+    view: view === 'latest' ? 'news' : view === 'topic' ? 'latest' : view,
+    sort: '',
+    limit: '24',
+  })
+  if (view === 'project' && coverage) params.set('q', '"' + coverage + '"')
+  else if (view === 'project' || (view === 'community' && id)) params.set('sourceSlug', id)
+  if (view === 'topic') params.set('topic', id)
+  return params
+}
 export const missingPage: Page = {
   path: '/',
   heading: 'Page not found',

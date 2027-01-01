@@ -50,6 +50,12 @@ async function read<T>(path: string, signal?: AbortSignal): Promise<T> {
   if (!r.ok) throw Error('Unable to load the archive')
   return r.json()
 }
+// The Worker sends the first page of stories with the HTML. Use it once, and only while it is fresh.
+let initial: (Result & { key: string }) | null = null
+try {
+  initial = JSON.parse(document.getElementById('initial')?.textContent || 'null')
+} catch {}
+const sent = (params: string) => initial?.key === params + '&offset=0' && performance.now() < 60000
 function useArticles(params: string, enabled = true) {
   const [state, set] = useState<{
     key: string
@@ -57,11 +63,19 @@ function useArticles(params: string, enabled = true) {
     busy: boolean
     more: boolean
     items: Article[]
-  }>({ key: '', busy: true, more: false, items: [] })
+  }>(() =>
+    sent(params)
+      ? { key: params, busy: false, more: initial!.hasMore, items: initial!.articles }
+      : { key: '', busy: true, more: false, items: [] },
+  )
   const [page, setPage] = useState({ key: '', offset: 0, retry: 0 })
   const offset = page.key === params ? page.offset : 0
   useEffect(() => {
     if (!enabled) return
+    if (sent(params) && !page.retry) {
+      initial = null
+      return
+    }
     const controller = new AbortController()
     set((s) => ({ key: params, items: offset ? s.items : [], busy: true, more: false }))
     read<Result>('/api/articles?' + params + '&offset=' + offset, controller.signal)

@@ -1598,3 +1598,8 @@ nav[aria-label='Reading sections'] {
     margin-top: 8px;
   }
 }
+
+/* Before the app starts, the Worker's plain version of the page has no menus to make room for. */
+#root > .shell:not(:has(.actions)) header {
+  justify-content: center;
+}

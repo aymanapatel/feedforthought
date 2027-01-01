@@ -43,7 +43,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) event.waitUntil(keepPage(response.clone()).catch(() => {}))
+          // Pages carry their own stories, so only the home page is kept as the offline copy.
+          if (response.ok && url.pathname === '/') event.waitUntil(keepPage(response.clone()).catch(() => {}))
           return response
         })
         .catch(async () => (await caches.match('/')) || Response.error()),

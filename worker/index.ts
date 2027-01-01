@@ -4,6 +4,7 @@ import { listSources, query, poll } from './db.ts'
 import { SUMMARY_CRON, summarize } from './summaries.ts'
 import type { Env, Article } from './types.ts'
 import { resources, tools } from './mcpCatalog.ts'
+import { cached } from './cache.ts'
 import { servePage, sitemap } from './pages.ts'
 const fields: Record<string, string[]> = {
   search_news: ['query'],
@@ -158,23 +159,6 @@ function syndicate(items: Article[], url: URL) {
     headers: { 'Content-Type': 'application/' + (atom ? 'atom' : 'rss') + '+xml; charset=utf-8' },
   })
 }
-// Serve repeat GETs from this Cloudflare location's cache so they do not read D1.
-async function cached(
-  req: Request,
-  ctx: ExecutionContext,
-  seconds: number,
-  make: () => Promise<Response>,
-): Promise<Response> {
-  if (req.method !== 'GET') return make()
-  const cache = (caches as unknown as { default: Cache }).default
-  const hit = await cache.match(req)
-  // On a hit, the zone's Browser Cache TTL replaces max-age (four hours by default), so set it again.
-  const res = hit ? new Response(hit.body, hit) : await make()
-  res.headers.set('Cache-Control', 'public, max-age=' + seconds)
-  if (hit) return res
-  ctx.waitUntil(cache.put(req, res.clone()))
-  return res
-}
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     const { DB } = env
@@ -203,7 +187,7 @@ export default {
         return cached(request, ctx, 3600, () => sitemap(DB))
       default:
         if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 })
-        return servePage(request, env)
+        return servePage(request, env, ctx)
     }
   },
   async scheduled(event: ScheduledController, env: Env) {

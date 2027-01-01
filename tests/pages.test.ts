@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolvePage, sitemap } from '../worker/pages.ts'
-import { sections, sectionPage } from '../src/pages.ts'
+import { firstView, initialData, structuredData } from '../worker/html.ts'
+import { feedParams, projectPage, sections, sectionPage } from '../src/pages.ts'
 
 function database() {
   const raw = new DatabaseSync(':memory:')
@@ -111,4 +112,48 @@ test('the sitemap lists indexable pages that have recent stories', async () => {
   ])
     assert(!listed.includes(path), path)
   assert.match(xml, /project\/react<\/loc><lastmod>\d{4}-/)
+})
+
+test('the first view and embedded data cannot be broken out of by a story', () => {
+  const nasty = '</script><img src=x onerror=alert(1)>"&'
+  const article = {
+    title: nasty,
+    summary: nasty,
+    url: 'javascript:alert(1)',
+    sourceSlug: 'a/b"',
+    sourceName: nasty,
+    publishedAt: '2026-01-02T00:00:00Z',
+  } as any
+  const html = firstView(sectionPage('latest'), { articles: [article] })
+  assert(!/<img|<script|javascript:/i.test(html), html)
+  assert.match(html, /<h1>Latest news<\/h1>/)
+  assert.match(html, /Jan 2, 2026/)
+  const data = initialData({ key: 'k', articles: [article], hasMore: false })
+  assert.equal(data.match(/<\/script>/g)?.length, 1)
+  const parsed = JSON.parse(data.replace(/^<script[^>]*>|<\/script>$/g, ''))
+  assert.deepEqual(parsed, { key: 'k', articles: [article], hasMore: false })
+  assert.equal(initialData({}), '')
+  assert.match(firstView(null, {}), /<h1>Page not found<\/h1>/)
+})
+test('structured data is valid and leads back to the home page', () => {
+  const page = projectPage({
+    slug: 'x',
+    name: '</script>',
+    category: 'Tools',
+    ecosystem: 'Go',
+    type: 'github',
+  })
+  const html = structuredData(page)
+  assert.equal(html.match(/<\/script>/g)?.length, 1)
+  const graph = JSON.parse(html.replace(/^<script[^>]*>|<\/script>$/g, ''))['@graph']
+  const trail = graph.find((n: any) => n['@type'] === 'BreadcrumbList').itemListElement
+  assert.deepEqual(
+    trail.map((t: any) => t.item.replace('https://www.feedforthought.tech', '')),
+    ['/', '/projects', '/project/x'],
+  )
+})
+test('the first API request is the same on both sides', () => {
+  assert.equal(feedParams('latest') + '', 'view=news&sort=&limit=24')
+  assert.equal(feedParams('project', 'react') + '', 'view=project&sort=&limit=24&sourceSlug=react')
+  assert.equal(feedParams('topic', 'Node.js') + '', 'view=latest&sort=&limit=24&topic=Node.js')
 })
