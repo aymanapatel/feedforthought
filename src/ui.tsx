@@ -26,6 +26,7 @@ import {
   BookOpen,
   Boxes,
   Orbit,
+  GraduationCap,
   X,
   ArrowUpRight,
 } from 'lucide-react'
@@ -38,6 +39,7 @@ export const nav = [
   ['under-the-hood', 'Under the hood', Cpu],
   ['evergreen', 'Evergreen', Trees],
   ['ai', 'AI', Orbit],
+  ['interview-preparation', 'Interview prep', GraduationCap],
   ['releases', 'Releases', Tags],
   ['security', 'Security', ShieldCheck],
   ['projects', 'Projects', Boxes],

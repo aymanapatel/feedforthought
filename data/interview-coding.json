@@ -1,0 +1,218 @@
+[
+  {
+    "company": "Stripe",
+    "title": "Minimum Penalty for a Shop",
+    "url": "https://leetcode.com/problems/minimum-penalty-for-a-shop",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Stripe",
+    "title": "Invalid Transactions",
+    "url": "https://leetcode.com/problems/invalid-transactions",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Stripe",
+    "title": "Calculate Amount Paid in Taxes",
+    "url": "https://leetcode.com/problems/calculate-amount-paid-in-taxes",
+    "difficulty": "easy"
+  },
+  {
+    "company": "Stripe",
+    "title": "Remove Interval",
+    "url": "https://leetcode.com/problems/remove-interval",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Revolut",
+    "title": "Longest Increasing Subsequence",
+    "url": "https://leetcode.com/problems/longest-increasing-subsequence",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Revolut",
+    "title": "Longest Common Prefix",
+    "url": "https://leetcode.com/problems/longest-common-prefix",
+    "difficulty": "easy"
+  },
+  {
+    "company": "Revolut",
+    "title": "Perfect Squares",
+    "url": "https://leetcode.com/problems/perfect-squares",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Revolut",
+    "title": "Design HashSet",
+    "url": "https://leetcode.com/problems/design-hashset",
+    "difficulty": "easy"
+  },
+  {
+    "company": "Mastercard",
+    "title": "Strange Printer",
+    "url": "https://leetcode.com/problems/strange-printer",
+    "difficulty": "hard"
+  },
+  {
+    "company": "Mastercard",
+    "title": "Contain Virus",
+    "url": "https://leetcode.com/problems/contain-virus",
+    "difficulty": "hard"
+  },
+  {
+    "company": "Mastercard",
+    "title": "Coin Change II",
+    "url": "https://leetcode.com/problems/coin-change-ii",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Mastercard",
+    "title": "N-Queens",
+    "url": "https://leetcode.com/problems/n-queens",
+    "difficulty": "hard"
+  },
+  {
+    "company": "Wise",
+    "title": "Design Tic-Tac-Toe",
+    "url": "https://leetcode.com/problems/design-tic-tac-toe",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Wise",
+    "title": "Number of Perfect Pairs",
+    "url": "https://leetcode.com/problems/number-of-perfect-pairs",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Wise",
+    "title": "Meeting Rooms II",
+    "url": "https://leetcode.com/problems/meeting-rooms-ii",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Wise",
+    "title": "Design Hit Counter",
+    "url": "https://leetcode.com/problems/design-hit-counter",
+    "difficulty": "medium"
+  },
+  {
+    "company": "OpenAI",
+    "title": "Design Memory Allocator",
+    "url": "https://leetcode.com/problems/design-memory-allocator",
+    "difficulty": "medium"
+  },
+  {
+    "company": "OpenAI",
+    "title": "Design SQL",
+    "url": "https://leetcode.com/problems/design-sql",
+    "difficulty": "medium"
+  },
+  {
+    "company": "OpenAI",
+    "title": "Encode and Decode Strings",
+    "url": "https://leetcode.com/problems/encode-and-decode-strings",
+    "difficulty": "medium"
+  },
+  {
+    "company": "OpenAI",
+    "title": "Rotting Oranges",
+    "url": "https://leetcode.com/problems/rotting-oranges",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Atlassian",
+    "title": "Stock Price Fluctuation",
+    "url": "https://leetcode.com/problems/stock-price-fluctuation",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Atlassian",
+    "title": "All O`one Data Structure",
+    "url": "https://leetcode.com/problems/all-oone-data-structure",
+    "difficulty": "hard"
+  },
+  {
+    "company": "Atlassian",
+    "title": "Rank Teams by Votes",
+    "url": "https://leetcode.com/problems/rank-teams-by-votes",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Atlassian",
+    "title": "Merge Intervals",
+    "url": "https://leetcode.com/problems/merge-intervals",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Bloomberg",
+    "title": "Two Sum",
+    "url": "https://leetcode.com/problems/two-sum",
+    "difficulty": "easy"
+  },
+  {
+    "company": "Bloomberg",
+    "title": "Merge Intervals",
+    "url": "https://leetcode.com/problems/merge-intervals",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Bloomberg",
+    "title": "Insert Delete GetRandom O(1)",
+    "url": "https://leetcode.com/problems/insert-delete-getrandom-o1",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Bloomberg",
+    "title": "Number of Islands",
+    "url": "https://leetcode.com/problems/number-of-islands",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Meta",
+    "title": "Minimum Remove to Make Valid Parentheses",
+    "url": "https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Meta",
+    "title": "Valid Word Abbreviation",
+    "url": "https://leetcode.com/problems/valid-word-abbreviation",
+    "difficulty": "easy"
+  },
+  {
+    "company": "Meta",
+    "title": "Valid Palindrome II",
+    "url": "https://leetcode.com/problems/valid-palindrome-ii",
+    "difficulty": "easy"
+  },
+  {
+    "company": "Meta",
+    "title": "Kth Largest Element in an Array",
+    "url": "https://leetcode.com/problems/kth-largest-element-in-an-array",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Amazon",
+    "title": "Two Sum",
+    "url": "https://leetcode.com/problems/two-sum",
+    "difficulty": "easy"
+  },
+  {
+    "company": "Amazon",
+    "title": "LRU Cache",
+    "url": "https://leetcode.com/problems/lru-cache",
+    "difficulty": "medium"
+  },
+  {
+    "company": "Amazon",
+    "title": "Trapping Rain Water",
+    "url": "https://leetcode.com/problems/trapping-rain-water",
+    "difficulty": "hard"
+  },
+  {
+    "company": "Amazon",
+    "title": "Number of Islands",
+    "url": "https://leetcode.com/problems/number-of-islands",
+    "difficulty": "medium"
+  }
+]

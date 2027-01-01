@@ -1,0 +1,422 @@
+[
+  {
+    "id": "charge",
+    "company": "Stripe",
+    "topic": "Payments",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/stripe-software-engineer",
+    "title": "A payment times out. How do you prevent a second charge?",
+    "prompt": "Design a Spring Boot endpoint that accepts an idempotency key. Two identical requests can arrive on different instances while the first is still running.",
+    "checklist": [
+      "Scope the key to the merchant and persist a request fingerprint under a unique constraint. Reject a changed payload, return the original result on replay and define what callers see while work is pending.",
+      "Pass the same key to the provider. Reconcile ambiguous outcomes before retrying and test a crash after provider success but before the local commit."
+    ],
+    "followUp": "What would you retain after the provider’s idempotency window expires?"
+  },
+  {
+    "id": "transfer",
+    "company": "Revolut",
+    "topic": "Java & concurrency",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/revolut-software-engineer",
+    "title": "How would you transfer funds safely across multiple JVMs?",
+    "prompt": "Two requests move money between the same pair of accounts in opposite directions. Neither account may go overdrawn.",
+    "checklist": [
+      "Use a database transaction with consistent row locking order or version checks. Verify the balance inside that transaction and record both ledger entries together.",
+      "Explain why a JVM lock has limited scope. Use a transfer ID to make retries safe and describe a test that forces contention."
+    ],
+    "followUp": "When would you choose optimistic locking over pessimistic locking?"
+  },
+  {
+    "id": "events",
+    "company": "Mastercard",
+    "topic": "System design",
+    "kind": "Tailored exercise",
+    "source": "https://www.interviewquery.com/guides/mastercard-software-engineer",
+    "title": "Can a Kafka consumer update a ledger exactly once?",
+    "prompt": "A consumer writes a transaction to SQL and stops before it commits its offset. Walk through recovery and delivery guarantees.",
+    "checklist": [
+      "Commit a unique event receipt and the ledger change in one SQL transaction. Commit the offset after success and let redelivery encounter the unique receipt.",
+      "Explain where Kafka transactions end, how the partition key affects ordering and what happens when a bad record blocks progress."
+    ],
+    "followUp": "How would you rebuild a Redis view during live traffic?"
+  },
+  {
+    "id": "quote",
+    "company": "Wise",
+    "topic": "React & accessibility",
+    "kind": "Tailored exercise",
+    "source": "https://wise.jobs/front-end-pair-programming",
+    "title": "How would you keep an exchange-rate form accurate as someone types?",
+    "prompt": "Build a React and TypeScript quote form. Older requests sometimes finish last, and the exchange rate expires after 30 seconds.",
+    "checklist": [
+      "Model idle, pending, quoted, expired and failed states. Cancel obsolete requests and guard updates with a request ID. Use a server-issued expiry and revalidate before submission.",
+      "Keep focus stable. Announce meaningful quote changes through a polite live region and connect errors to their fields. Test delayed responses and keyboard-only entry."
+    ],
+    "followUp": "How do you avoid announcing every keystroke to a screen reader?"
+  },
+  {
+    "id": "agent",
+    "company": "OpenAI",
+    "topic": "Applied AI",
+    "kind": "Tailored exercise",
+    "source": "https://www.interviewquery.com/guides/openai-software-engineer",
+    "title": "How would you prove an AI agent improves accessibility reviews?",
+    "prompt": "Prepare a project deep dive comparing rule-based accessibility checks with a browser agent that inspects the accessibility tree.",
+    "checklist": [
+      "Create a held-out set of expert-labelled interactions, including keyboard traps and missing context. Compare rules, agent and combined results per failure class.",
+      "Measure missed barriers, false alarms, latency and cost. Replay actions with captured evidence, report disagreements and send uncertain cases for human review."
+    ],
+    "followUp": "What regression would a static DOM snapshot miss?"
+  },
+  {
+    "id": "tagging",
+    "company": "Atlassian",
+    "topic": "System design",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/atlassian-software-engineer",
+    "title": "How would you design a tagging service across products?",
+    "prompt": "Users tag documents in several applications and search by tag. A document can change permissions at any time.",
+    "checklist": [
+      "Define tenant-scoped tag identity and a unique resource-to-tag mapping. Index both directions and discuss whether listing results can lag behind a write.",
+      "Check authorization before exposing names, counts or results. Handle deleted resources with idempotent events and a reconciliation job."
+    ],
+    "followUp": "How would you rename a tag attached to ten million documents?"
+  },
+  {
+    "id": "fx",
+    "company": "Bloomberg",
+    "topic": "Coding",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/bloomberg-lp-software-engineer",
+    "title": "How do you convert currencies when a direct quote is missing?",
+    "prompt": "Given a set of currency pairs and rates, return a conversion through intermediate currencies or indicate that no route exists.",
+    "checklist": [
+      "Build a weighted graph. Clarify whether inverse rates are valid and whether the task asks for any path or the best rate. For any path, traverse with a visited set and multiply rates.",
+      "Use decimal arithmetic with an explicit rounding policy. Test disconnected currencies, cycles and a conversion to the same currency."
+    ],
+    "followUp": "What happens to cached paths when one quote changes?"
+  },
+  {
+    "id": "disagree",
+    "company": "Meta",
+    "topic": "Leadership",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/meta-software-engineer",
+    "title": "Tell me about a technical disagreement with a senior engineer.",
+    "prompt": "Choose a real disagreement over a shared platform, product deadline or architectural decision. Explain your own role.",
+    "checklist": [
+      "Start with the competing goals and the evidence each person had. Describe the experiment or decision rule that allowed the team to move forward.",
+      "Quantify the outcome using a real metric. Explain where the other engineer changed your thinking and what you would do differently."
+    ],
+    "followUp": "What would you have done if your preferred option had lost?"
+  },
+  {
+    "id": "tasks",
+    "company": "Anthropic",
+    "topic": "Coding",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/anthropic-software-engineer",
+    "title": "How would you implement a task scheduler with dependencies?",
+    "prompt": "Start with a single worker and a task graph. Then support several workers, failed tasks and retried submissions.",
+    "checklist": [
+      "Track unmet dependencies and put ready tasks on a queue. Show how cycle detection works and explain the time and memory costs.",
+      "Use atomic transitions so two workers cannot claim the same task. Define what failure means for downstream tasks and when retries are safe."
+    ],
+    "followUp": "How would you resume after a worker disappears mid-task?"
+  },
+  {
+    "id": "ownership",
+    "company": "Amazon",
+    "topic": "Leadership",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/amazon-software-engineer",
+    "title": "Describe a difficult decision you made under pressure.",
+    "prompt": "Use a production incident where reliability, delivery speed and customer impact pulled in different directions.",
+    "checklist": [
+      "Give a short timeline and separate your own decisions from the team’s actions. State the evidence, risk and rollback trigger for the option you chose.",
+      "Use a genuine customer or service metric to explain recovery. Close with a prevention measure and how you verified it."
+    ],
+    "followUp": "What signal would have made you take a different course?"
+  },
+  {
+    "id": "change",
+    "company": "JPMorgan Chase",
+    "topic": "Coding",
+    "kind": "Reported topic",
+    "source": "https://www.geeksforgeeks.org/interview-experiences/jp-morgan-interview-experience/",
+    "title": "What is the minimum number of coins needed to reach a target?",
+    "prompt": "Start with denominations 1, 3 and 6. Then let the caller provide any set of positive denominations.",
+    "checklist": [
+      "Set the cost of zero to zero. For each larger amount, take one plus the smallest reachable cost after subtracting an eligible coin.",
+      "Show why greedy selection can fail with 1, 3 and 4 for a target of 6. Test unreachable totals and explain the time and space bounds."
+    ],
+    "followUp": "How would you recover the exact coins used?"
+  },
+  {
+    "id": "hooks",
+    "company": "Stripe",
+    "topic": "System design",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/stripe-software-engineer",
+    "title": "A merchant endpoint is down. How should webhooks recover?",
+    "prompt": "Design event delivery for tenants with different rate limits. Receivers sometimes process a request but fail to respond.",
+    "checklist": [
+      "Persist events before dispatch, track each destination separately and retry transient failures with jitter. Bound concurrency per tenant and support replay from a dead-letter queue.",
+      "Give events stable IDs, document ordering guarantees and design for duplicate delivery. Track queue age and success by destination."
+    ],
+    "followUp": "How do you stop one failing merchant from starving everyone else?"
+  },
+  {
+    "id": "verification",
+    "company": "Stripe",
+    "topic": "Coding",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/stripe-software-engineer",
+    "title": "How would you validate a batch of business accounts?",
+    "prompt": "Process CSV rows with a business ID, country and registration fields. Extend the validator with country-specific requirements.",
+    "checklist": [
+      "Use a CSV reader that handles quoting and embedded newlines. Separate parsing, typed validation and business rules. Return actionable row-level errors.",
+      "Stream large files, define a duplicate policy and make new country rules independently testable. Avoid including private fields in logs."
+    ],
+    "followUp": "How should a corrected file be processed after half the rows succeeded?"
+  },
+  {
+    "id": "counter",
+    "company": "Mastercard",
+    "topic": "Java & concurrency",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/mastercard-software-engineer",
+    "title": "Three Java threads share a counter. What can go wrong?",
+    "prompt": "Each thread increments the same counter repeatedly. Implement a correct version and explain the memory guarantees.",
+    "checklist": [
+      "Show the read, increment and write steps that allow lost updates. Contrast volatile visibility with atomic increment and a synchronized critical section.",
+      "Wait for completion before checking the result. Compare AtomicLong with LongAdder when frequent writes matter more than an exact concurrent snapshot."
+    ],
+    "followUp": "What changes if two counters must obey one invariant?"
+  },
+  {
+    "id": "reactive",
+    "company": "Mastercard",
+    "topic": "Java & concurrency",
+    "kind": "Tailored exercise",
+    "source": "https://www.interviewquery.com/guides/mastercard-software-engineer",
+    "title": "Why did latency rise after a service switched to WebFlux?",
+    "prompt": "A request combines two HTTP calls and a blocking JDBC lookup. Tail latency climbs under moderate load while CPU usage stays low.",
+    "checklist": [
+      "Trace the event loop and inspect blocked threads, pool saturation and downstream timings. Distinguish queueing from execution time.",
+      "Isolate blocking work on a bounded scheduler or use a reactive driver. Set concurrency limits, timeout budgets and a load test that checks p99 latency."
+    ],
+    "followUp": "How do cancellations propagate when a client disconnects?"
+  },
+  {
+    "id": "incident",
+    "company": "Revolut",
+    "topic": "Leadership",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/revolut-software-engineer",
+    "title": "Walk through a production problem you personally resolved.",
+    "prompt": "Pick a payment, cache or messaging incident. Explain how you diagnosed it and kept other teams informed.",
+    "checklist": [
+      "Start with the first observable symptom and the customer impact. Explain which logs, metrics or traces narrowed the search and what you ruled out.",
+      "Describe containment, verification and how you reconciled uncertain transactions. Name a durable change you owned after recovery."
+    ],
+    "followUp": "Which alert would have exposed the issue sooner?"
+  },
+  {
+    "id": "cache",
+    "company": "Revolut",
+    "topic": "Java & concurrency",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/revolut-software-engineer",
+    "title": "How do you make a shared cache safe under concurrent load?",
+    "prompt": "Implement a bounded cache in Java where simultaneous misses can trigger an expensive remote lookup.",
+    "checklist": [
+      "Specify expiry and eviction separately. Coordinate in-flight work per key and avoid holding a global lock while waiting for I/O.",
+      "Remove failed in-flight entries and explain invalidation during refresh. Measure hit rate, evictions and time spent waiting."
+    ],
+    "followUp": "How would you prevent a wave of misses after a deployment?"
+  },
+  {
+    "id": "shell",
+    "company": "Wise",
+    "topic": "React & accessibility",
+    "kind": "Tailored exercise",
+    "source": "https://wise.jobs/front-end-system-design",
+    "title": "How should multiple teams share a transfer dashboard?",
+    "prompt": "Design a frontend where independently deployed React modules share authentication, routing and a design system.",
+    "checklist": [
+      "Compare a modular application with runtime composition. Define who owns navigation, error boundaries and the contract between the shell and each module.",
+      "Explain version compatibility, accessible focus transitions, shared tokens and independent rollback. Test a module that fails to load."
+    ],
+    "followUp": "How can you migrate a breaking design-system change gradually?"
+  },
+  {
+    "id": "remittance",
+    "company": "Wise",
+    "topic": "Payments",
+    "kind": "Tailored exercise",
+    "source": "https://wise.jobs/backend-system-design-interviews",
+    "title": "What happens between confirming a transfer and paying the recipient?",
+    "prompt": "Design a cross-border transfer with an expiring quote, asynchronous compliance checks and a bank partner that responds late.",
+    "checklist": [
+      "Model the transfer as explicit states with durable transitions. Separate held funds from settled balances and enforce a unique payout reference.",
+      "Use reconciliation for missing callbacks. Explain what the customer sees during uncertainty and when a reversal is safe."
+    ],
+    "followUp": "What happens if a payout confirmation arrives after a timeout?"
+  },
+  {
+    "id": "prices",
+    "company": "Atlassian",
+    "topic": "Coding",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/atlassian-software-engineer",
+    "title": "Can you track the latest stock price when updates arrive out of order?",
+    "prompt": "A timestamp may be corrected. Support current, minimum and maximum prices after each update.",
+    "checklist": [
+      "Keep a timestamp-to-price map, the greatest timestamp and a sorted multiset of prices. Remove the old price count before inserting a correction.",
+      "Walk through two timestamps with the same price and a correction to the latest timestamp. Give operation costs and compare lazy heaps."
+    ],
+    "followUp": "What consistency do readers need during an update?"
+  },
+  {
+    "id": "adoption",
+    "company": "Atlassian",
+    "topic": "Leadership",
+    "kind": "Tailored exercise",
+    "source": "https://www.atlassian.com/company/careers/resources/interviewing/engineering",
+    "title": "How did you persuade other teams to adopt a shared component?",
+    "prompt": "Use a real migration where product teams had conflicting roadmaps and you had limited authority.",
+    "checklist": [
+      "Explain the cost of fragmentation, how you interviewed adopters and which small pilot helped prove the idea. Be specific about the work you led.",
+      "Discuss compatibility, documentation, accessibility checks and adoption metrics. Include one piece of feedback that changed the rollout."
+    ],
+    "followUp": "When would you let a team keep its own implementation?"
+  },
+  {
+    "id": "routes",
+    "company": "Bloomberg",
+    "topic": "Coding",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/bloomberg-lp-software-engineer",
+    "title": "How many buses do you need to reach a destination?",
+    "prompt": "Given bus routes as lists of stops, minimise the number of buses boarded between two stops.",
+    "checklist": [
+      "Build a stop-to-route index. Explore reachable routes in breadth-first layers, marking visited routes so their stops are scanned once.",
+      "Handle identical endpoints, missing stops, repeated stops and disconnected networks. Show how to reconstruct the journey."
+    ],
+    "followUp": "How would you optimise for elapsed time instead of transfers?"
+  },
+  {
+    "id": "event",
+    "company": "Meta",
+    "topic": "React & accessibility",
+    "kind": "Reported topic",
+    "source": "https://www.frontendinterviewhandbook.com/companies/meta-front-end-interview-questions",
+    "title": "Build a typed event emitter for a frontend platform.",
+    "prompt": "Support subscribe, emit and unsubscribe in TypeScript. Listeners can remove themselves while an event is being dispatched.",
+    "checklist": [
+      "Use an event-to-payload type map and a collection of listeners per event. Define listener order, duplicate subscriptions and mutation semantics.",
+      "Return an idempotent cleanup function. Show how a React effect registers and releases a listener, including a Strict Mode remount."
+    ],
+    "followUp": "How do you prevent one listener’s exception from blocking the rest?"
+  },
+  {
+    "id": "dom",
+    "company": "Meta",
+    "topic": "React & accessibility",
+    "kind": "Reported topic",
+    "source": "https://www.frontendinterviewhandbook.com/companies/meta-front-end-interview-questions",
+    "title": "Find the corresponding node in a second DOM tree.",
+    "prompt": "Two DOM trees have identical structure. Given a node in one, locate its counterpart in the other without matching text.",
+    "checklist": [
+      "Record child indices while walking to the first root. Replay that path down the second tree. Clarify whether text nodes count.",
+      "Account for sibling scans in the complexity. Test the root, repeated elements and a node outside the tree."
+    ],
+    "followUp": "Why could the same algorithm fail when comparing an accessibility tree with a DOM tree?"
+  },
+  {
+    "id": "snapshot",
+    "company": "OpenAI",
+    "topic": "Coding",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/openai-software-engineer",
+    "title": "Build an array that supports historical reads.",
+    "prompt": "Implement set, snapshot and get so a caller can read the value of an index at any earlier snapshot.",
+    "checklist": [
+      "Store ordered changes per index and coalesce writes in the current version. Snapshot by advancing a counter.",
+      "Binary search for the last version at or before the requested snapshot. Cover untouched indices and invalid IDs."
+    ],
+    "followUp": "How do you discard old snapshots without breaking later reads?"
+  },
+  {
+    "id": "inference",
+    "company": "OpenAI",
+    "topic": "Applied AI",
+    "kind": "Tailored exercise",
+    "source": "https://www.interviewquery.com/guides/openai-software-engineer",
+    "title": "How would you scale inference for a multi-tenant assistant?",
+    "prompt": "Present an architecture that serves short interactive conversations alongside long batch jobs with different latency targets.",
+    "checklist": [
+      "Estimate prompt and generation demand separately. Explain batching, KV cache budgets, admission control and per-tenant fairness.",
+      "Measure time to first token, inter-token delay, quality and cost. Explain how you would canary a model or LoRA adapter and roll it back."
+    ],
+    "followUp": "What would you change if GPU memory fills while utilisation stays low?"
+  },
+  {
+    "id": "tools",
+    "company": "Anthropic",
+    "topic": "Applied AI",
+    "kind": "Tailored exercise",
+    "source": "https://www.interviewquery.com/guides/anthropic-software-engineer",
+    "title": "How do you keep a tool-using agent from repeating a costly action?",
+    "prompt": "A LangGraph workflow resumes after a timeout. An MCP tool may already have completed an external operation.",
+    "checklist": [
+      "Checkpoint the intent and a stable operation ID before dispatch. Use scoped tools, explicit approval for consequential actions and an idempotent execution record.",
+      "Distinguish retryable failures from unknown outcomes. Bound steps, reconcile against the external system and test replay with a simulated timeout."
+    ],
+    "followUp": "How would you evaluate incorrect tool selection separately from bad arguments?"
+  },
+  {
+    "id": "bank",
+    "company": "Anthropic",
+    "topic": "Payments",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/anthropic-software-engineer",
+    "title": "Implement a small banking service in stages.",
+    "prompt": "Begin with account creation, deposits and transfers. Then add a history of operations and scheduled payments.",
+    "checklist": [
+      "Choose exact money units and define validation rules. Keep a durable operation record and test balance conservation across transfers.",
+      "Specify ordering when two scheduled payments share a timestamp. Separate time from execution so tests can use a controlled clock."
+    ],
+    "followUp": "How would you merge two accounts without losing history?"
+  },
+  {
+    "id": "tradeoff",
+    "company": "Amazon",
+    "topic": "Leadership",
+    "kind": "Reported topic",
+    "source": "https://www.interviewquery.com/guides/amazon-software-engineer",
+    "title": "When did you challenge a decision made by your manager?",
+    "prompt": "Choose a technical decision with a genuine customer consequence and a deadline.",
+    "checklist": [
+      "State what your manager wanted and why it was reasonable. Explain your concern, the evidence you gathered and the alternative you proposed.",
+      "Describe your actions after the decision, how you measured the result and what you learned. Use a real example even if your proposal lost."
+    ],
+    "followUp": "What would a teammate say you could have handled better?"
+  },
+  {
+    "id": "palindrome",
+    "company": "JPMorgan Chase",
+    "topic": "Coding",
+    "kind": "Reported topic",
+    "source": "https://www.geeksforgeeks.org/interview-experiences/jp-morgan-interview-experience/",
+    "title": "Will reversing and adding a number produce a palindrome?",
+    "prompt": "Repeat the operation until the value is a palindrome or you hit an agreed limit. Explain your contract before coding.",
+    "checklist": [
+      "Clarify whether the input itself counts and how to handle leading zeros after reversal. Check each result with two pointers.",
+      "Use arbitrary precision or detect overflow. Bound iterations and return an explicit inconclusive result when the limit is reached."
+    ],
+    "followUp": "How does the cost change as the number gains digits?"
+  }
+]
