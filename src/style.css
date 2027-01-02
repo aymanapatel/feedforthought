@@ -307,6 +307,10 @@ kbd {
   margin-top: 32px;
   column-gap: var(--gap);
 }
+/* While stories load, keep the sidebar and footer below the fold so they do not jump. */
+.layout > main:has(> p.empty):not(:has(article)) {
+  min-height: 100vh;
+}
 main,
 .feature-text,
 aside {
